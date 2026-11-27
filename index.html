@@ -114,13 +114,45 @@
     .legend .dash.l { border-color: var(--luke); }
     .legend .dash.m { border-color: var(--mike); }
     svg.chart { width: 100%; height: auto; display: block; }
-    .bar-wrap { display: flex; align-items: flex-end; gap: 3px; height: 160px; }
-    .bar-day { flex: 1; display: flex; gap: 2px; align-items: flex-end; min-width: 0; position: relative; }
-    .bar { width: 50%; border-radius: 3px 3px 0 0; min-height: 0; }
+    .bar-wrap { display: flex; align-items: flex-end; gap: 3px; height: 160px; width: 100%; }
+    .bar-day {
+      flex: 1 1 0;
+      display: flex;
+      gap: 1px;
+      align-items: flex-end;
+      justify-content: center;
+      min-width: 8px;
+      height: 160px; /* explicit height so bar px/percent sizes actually render */
+      position: relative;
+    }
+    .bar-day.today { background: rgba(31, 74, 56, 0.06); border-radius: 3px 3px 0 0; }
+    .bar-day.future { opacity: 0.38; }
+    .bar {
+      flex: 1 1 0;
+      max-width: 16px;
+      min-width: 3px;
+      border-radius: 3px 3px 0 0;
+    }
     .bar.luke { background: var(--luke); }
     .bar.mike { background: var(--mike); }
-    .bar-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; margin-top: 4px; }
-    .bars { padding-bottom: 22px; overflow-x: auto; }
+    .bar-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; margin-top: 6px; }
+    /* overflow must stay visible — overflow-x:auto would clip the x-axis labels */
+    .bars { padding: 0 10px 36px; overflow: visible; }
+    .bar-max { font-size: 11px; color: var(--muted); text-align: right; margin: 0 10px 4px; font-variant-numeric: tabular-nums; }
+    .bar-day::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    @media (max-width: 680px) {
+      .bar-day { min-width: 0; }
+      .bar-label { font-size: 9px; transform: translateX(-50%) rotate(-40deg); transform-origin: top center; }
+      .bars { padding-bottom: 44px; }
+    }
     .split-bar { display: flex; height: 16px; border-radius: 999px; overflow: hidden; background: var(--line); margin: 8px 0 4px; }
     .split-bar span { display: block; height: 100%; }
     .split-bar .r { background: var(--accent); }
@@ -206,17 +238,19 @@
       <p class="note" id="proj-note"></p>
     </section>
 
-    <section class="split">
-      <article class="card">
-        <h2>Daily meters</h2>
-        <div class="legend"><span><i class="l"></i>Luke</span><span><i class="m"></i>Mike</span></div>
-        <div class="bars" id="chart-daily"></div>
-      </article>
-      <article class="card">
-        <h2>Gap history</h2>
-        <p class="note" style="margin-top:0">Positive means Luke is ahead; negative means Mike is ahead.</p>
-        <div id="chart-gap"></div>
-      </article>
+    <section class="card" style="margin-bottom:16px">
+      <h2>Daily meters</h2>
+      <div class="legend">
+        <span><i class="l"></i>Luke</span>
+        <span><i class="m"></i>Mike</span>
+      </div>
+      <div id="chart-daily"></div>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2>Gap history</h2>
+      <p class="note" style="margin-top:0">Positive means Luke is ahead; negative means Mike is ahead.</p>
+      <div id="chart-gap"></div>
     </section>
 
     <section class="split">
@@ -406,21 +440,98 @@
         `Dashed lines carry each person’s average over the ${elapsed} day${elapsed===1?"":"s"} elapsed so far (${fmt1.format(p.luke_pace||0)} m and ${fmt1.format(p.mike_pace||0)} m per day) through all ${total} days, to December 24.`;
     }
 
+    function isoDates(start, end) {
+      const out = [];
+      if (!start || !end) return out;
+      const [ys, ms, ds] = start.split("-").map(Number);
+      const [ye, me, de] = end.split("-").map(Number);
+      let t = Date.UTC(ys, ms - 1, ds);
+      const last = Date.UTC(ye, me - 1, de);
+      while (t <= last) {
+        out.push(new Date(t).toISOString().slice(0, 10));
+        t += 86400000;
+      }
+      return out;
+    }
+
+    function barPx(value, maxV, chartH) {
+      if (!value) return 0;
+      return Math.max(4, Math.round((value / maxV) * chartH));
+    }
+
     function drawDaily(data) {
-      const days = data.by_day || [];
       const host = document.getElementById("chart-daily");
-      if (!days.length) { host.innerHTML = empty(); return; }
+      const byDate = Object.fromEntries((data.by_day || []).map(d => [d.date, d]));
+      const dates = isoDates(data.challenge_start, data.challenge_end);
+      if (!dates.length) { host.innerHTML = empty(); return; }
+      const today = (data.today && data.today.date) || "";
+      const days = dates.map(date => {
+        const row = byDate[date] || {};
+        return { date, luke: row.luke || 0, mike: row.mike || 0 };
+      });
       const maxV = Math.max(1, ...days.map(d => Math.max(d.luke, d.mike)));
-      host.innerHTML = `<div class="bar-wrap">${days.map((d,i) => {
-        const show = days.length <= 10 || i % Math.ceil(days.length/8) === 0 || i === days.length-1;
-        const lh = Math.max(d.luke ? 3 : 0, (d.luke / maxV) * 100);
-        const mh = Math.max(d.mike ? 3 : 0, (d.mike / maxV) * 100);
-        return `<div class="bar-day" title="${fmtDate(d.date)}: Luke ${fmt.format(d.luke)} m, Mike ${fmt.format(d.mike)} m">
-          <div class="bar luke" style="height:${lh}%"></div>
-          <div class="bar mike" style="height:${mh}%"></div>
-          ${show ? `<div class="bar-label">${fmtDate(d.date)}</div>` : ""}
-        </div>`;
-      }).join("")}</div>`;
+      const mobile = window.matchMedia("(max-width: 680px)").matches;
+      const W = mobile ? 390 : 980;
+      const H = 260;
+      const pad = { l: mobile ? 52 : 52, r: 12, t: 12, b: mobile ? 52 : 40 };
+      const iw = W - pad.l - pad.r;
+      const ih = H - pad.t - pad.b;
+      const n = days.length;
+      const slot = iw / n;
+      const barW = Math.max(2.2, slot * 0.34);
+      const innerGap = Math.max(0.8, slot * 0.08);
+      const yOf = (v) => pad.t + ih - (v / maxV) * ih;
+      const base = pad.t + ih;
+      let grid = "";
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const v = (maxV / ticks) * i;
+        const yy = yOf(v).toFixed(1);
+        grid += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${yy}" y2="${yy}" stroke="#e2d8c8" stroke-width="1"/>`;
+        grid += `<text x="${pad.l - 6}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="#5c6b63" font-family="Figtree,sans-serif">${fmt.format(Math.round(v))}</text>`;
+      }
+      let bars = "";
+      days.forEach((d, i) => {
+        const mid = pad.l + (i + 0.5) * slot;
+        const future = today && d.date > today;
+        const op = future ? 0.35 : 1;
+        const lukeH = d.luke ? Math.max(2, (d.luke / maxV) * ih) : 0;
+        const mikeH = d.mike ? Math.max(2, (d.mike / maxV) * ih) : 0;
+        if (d.date === today) {
+          bars += `<rect x="${(mid - slot / 2).toFixed(1)}" y="${pad.t}" width="${slot.toFixed(1)}" height="${ih}" fill="rgba(31,74,56,0.06)"/>`;
+        }
+        bars += `<line x1="${mid.toFixed(1)}" x2="${mid.toFixed(1)}" y1="${base.toFixed(1)}" y2="${(base + 3).toFixed(1)}" stroke="#cfc4b4" stroke-width="1"/>`;
+        const xL = mid - innerGap / 2 - barW;
+        const xM = mid + innerGap / 2;
+        if (lukeH) {
+          bars += `<rect x="${xL.toFixed(1)}" y="${(base - lukeH).toFixed(1)}" width="${barW.toFixed(1)}" height="${lukeH.toFixed(1)}" rx="1.5" fill="#1e6b6a" opacity="${op}"><title>${fmtDate(d.date)}: Luke ${fmt.format(d.luke)} m</title></rect>`;
+        }
+        if (mikeH) {
+          bars += `<rect x="${xM.toFixed(1)}" y="${(base - mikeH).toFixed(1)}" width="${barW.toFixed(1)}" height="${mikeH.toFixed(1)}" rx="1.5" fill="#c46a3a" opacity="${op}"><title>${fmtDate(d.date)}: Mike ${fmt.format(d.mike)} m</title></rect>`;
+        }
+      });
+      const step = mobile ? 7 : 4;
+      const showAt = new Set([0, n - 1]);
+      for (let i = 0; i < n; i += step) showAt.add(i);
+      const minGap = mobile ? 3 : 2;
+      const labelIdx = [];
+      [...showAt].sort((a, b) => a - b).forEach(i => {
+        if (labelIdx.length && i !== n - 1 && i - labelIdx[labelIdx.length - 1] < minGap) return;
+        if (labelIdx.length && i === n - 1 && i - labelIdx[labelIdx.length - 1] < minGap) labelIdx.pop();
+        labelIdx.push(i);
+      });
+      let axis = "";
+      labelIdx.forEach(i => {
+        const mid = pad.l + (i + 0.5) * slot;
+        const label = fmtDate(days[i].date);
+        if (mobile) {
+          axis += `<text x="${mid.toFixed(1)}" y="${H - 14}" text-anchor="end" font-size="10" fill="#5c6b63" font-family="Figtree,sans-serif" transform="rotate(-40 ${mid.toFixed(1)} ${H - 14})">${label}</text>`;
+        } else {
+          axis += `<text x="${mid.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#5c6b63" font-family="Figtree,sans-serif">${label}</text>`;
+        }
+      });
+      host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily official meters from ${fmtDate(data.challenge_start)} to ${fmtDate(data.challenge_end)}">${grid}${bars}${axis}</svg>
+      <p class="note">Official work meters each day, ${fmtDate(data.challenge_start)} through ${fmtDate(data.challenge_end)}. Upcoming days are faded.</p>`;
     }
 
     function drawGap(data) {
@@ -490,20 +601,39 @@
     }
 
     function weekdayChart(data) {
-      const L = person(data,"luke").by_weekday || {};
-      const M = person(data,"mike").by_weekday || {};
-      const maxV = Math.max(1, ...DAYS.map(d => Math.max(L[d]||0, M[d]||0)));
-      document.getElementById("weekdays").innerHTML = `
-        <div class="legend"><span><i class="l"></i>Luke</span><span><i class="m"></i>Mike</span></div>
-        <div class="bars"><div class="bar-wrap">${DAYS.map(d => {
-          const lh = Math.max((L[d]||0) ? 3 : 0, ((L[d]||0)/maxV)*100);
-          const mh = Math.max((M[d]||0) ? 3 : 0, ((M[d]||0)/maxV)*100);
-          return `<div class="bar-day" title="${d}: Luke ${fmt.format(L[d]||0)} m, Mike ${fmt.format(M[d]||0)} m">
-            <div class="bar luke" style="height:${lh}%"></div>
-            <div class="bar mike" style="height:${mh}%"></div>
-            <div class="bar-label">${d}</div>
-          </div>`;
-        }).join("")}</div></div>`;
+      const host = document.getElementById("weekdays");
+      const L = person(data, "luke").by_weekday || {};
+      const M = person(data, "mike").by_weekday || {};
+      const maxV = Math.max(1, ...DAYS.map(d => Math.max(L[d] || 0, M[d] || 0)));
+      const W = 480, H = 240;
+      const pad = { l: 48, r: 12, t: 12, b: 32 };
+      const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+      const slot = iw / DAYS.length;
+      const barW = Math.max(8, slot * 0.28);
+      const innerGap = Math.max(2, slot * 0.06);
+      const yOf = (v) => pad.t + ih - (v / maxV) * ih;
+      const base = pad.t + ih;
+      let grid = "";
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const v = (maxV / ticks) * i;
+        const yy = yOf(v).toFixed(1);
+        grid += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${yy}" y2="${yy}" stroke="#e2d8c8" stroke-width="1"/>`;
+        grid += `<text x="${pad.l - 6}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="#5c6b63" font-family="Figtree,sans-serif">${fmt.format(Math.round(v))}</text>`;
+      }
+      let bars = "";
+      DAYS.forEach((name, i) => {
+        const mid = pad.l + (i + 0.5) * slot;
+        const luke = L[name] || 0, mike = M[name] || 0;
+        const lukeH = luke ? Math.max(2, (luke / maxV) * ih) : 0;
+        const mikeH = mike ? Math.max(2, (mike / maxV) * ih) : 0;
+        const xL = mid - innerGap / 2 - barW;
+        const xM = mid + innerGap / 2;
+        if (lukeH) bars += `<rect x="${xL.toFixed(1)}" y="${(base - lukeH).toFixed(1)}" width="${barW.toFixed(1)}" height="${lukeH.toFixed(1)}" rx="2" fill="#1e6b6a"><title>${name}: Luke ${fmt.format(luke)} m</title></rect>`;
+        if (mikeH) bars += `<rect x="${xM.toFixed(1)}" y="${(base - mikeH).toFixed(1)}" width="${barW.toFixed(1)}" height="${mikeH.toFixed(1)}" rx="2" fill="#c46a3a"><title>${name}: Mike ${fmt.format(mike)} m</title></rect>`;
+        bars += `<text x="${mid.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#5c6b63" font-family="Figtree,sans-serif">${name}</text>`;
+      });
+      host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Meters by weekday">${grid}${bars}</svg>`;
     }
 
     function heatmaps(data) {
