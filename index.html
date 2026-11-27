@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holiday Erg Challenge · Luke &amp; Mike</title>
+  <meta name="description" content="Luke and Mike’s 2026 Holiday Erg Challenge: combined RowErg and SkiErg meters, November 26 through December 24.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4efe6;
+      --card: #fffdf8;
+      --ink: #1b2b24;
+      --muted: #5c6b63;
+      --line: #e2d8c8;
+      --pine: #1f4a38;
+      --gold: #c4a265;
+      --luke: #1e6b6a;
+      --luke-soft: rgba(30, 107, 106, 0.14);
+      --mike: #c46a3a;
+      --mike-soft: rgba(196, 106, 58, 0.14);
+      --shadow: 0 10px 30px rgba(27, 43, 36, 0.07);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Figtree", system-ui, sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #efe4cc 0%, transparent 55%),
+        radial-gradient(900px 400px at 100% 0%, #dce8df 0%, transparent 50%),
+        var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    .wrap {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+    header { text-align: center; margin-bottom: 28px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--pine);
+      background: rgba(31, 74, 56, 0.08);
+      border: 1px solid rgba(31, 74, 56, 0.12);
+      border-radius: 999px;
+      padding: 6px 12px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 650;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+      color: var(--pine);
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.02rem;
+    }
+    .days-left {
+      margin-top: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .gap-banner {
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .gap-banner .label { color: var(--muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+    .gap-banner .value {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.4rem, 3.2vw, 2rem);
+      margin-top: 4px;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 20px 18px;
+    }
+    .person { position: relative; overflow: hidden; }
+    .person.leader { box-shadow: var(--shadow), 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+    .person .name {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      margin: 0 0 2px;
+    }
+    .person .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .meters {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .meters span { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
+    .luke { --accent: var(--luke); }
+    .mike { --accent: var(--mike); }
+    .person.luke { background: linear-gradient(180deg, var(--luke-soft), var(--card) 48%); }
+    .person.mike { background: linear-gradient(180deg, var(--mike-soft), var(--card) 48%); }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+      color: var(--pine);
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-row:last-child { border-bottom: 0; }
+    .who { font-weight: 600; }
+    .who.luke { color: var(--luke); }
+    .who.mike { color: var(--mike); }
+    .chart-card { margin-bottom: 18px; }
+    svg.chart { width: 100%; height: auto; display: block; }
+    .legend { display: flex; gap: 16px; justify-content: flex-end; margin-bottom: 8px; font-size: 0.85rem; }
+    .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+    .legend .l { background: var(--luke); }
+    .legend .m { background: var(--mike); }
+    .proj-grid, .last-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mini {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fffcf7;
+    }
+    .mini .k { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .mini .v { font-weight: 700; font-size: 1.15rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .mini .d { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    .note { color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+    .err { color: #8a2d16; background: #fde8df; border-radius: 12px; padding: 12px 14px; }
+    @media (max-width: 680px) {
+      .board, .split, .proj-grid, .last-grid { grid-template-columns: 1fr; }
+      .wrap { width: min(980px, calc(100% - 24px)); padding-top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Holiday Erg Challenge · 2026</div>
+      <h1>Luke &amp; Mike</h1>
+      <p class="sub">Combined RowErg and SkiErg meters, November 26 through December 24.</p>
+      <div class="days-left" id="days-left"></div>
+    </header>
+
+    <div id="error" hidden class="err"></div>
+
+    <div class="gap-banner" id="gap-banner" hidden>
+      <div class="label">Current standings</div>
+      <div class="value" id="gap-text"></div>
+    </div>
+
+    <section class="board">
+      <article class="card person luke" id="card-luke">
+        <div class="tag" id="tag-luke"></div>
+        <h2 class="name">Luke</h2>
+        <div class="meters" id="total-luke">—<span>m</span></div>
+      </article>
+      <article class="card person mike" id="card-mike">
+        <div class="tag" id="tag-mike"></div>
+        <h2 class="name">Mike</h2>
+        <div class="meters" id="total-mike">—<span>m</span></div>
+      </article>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <h2>Today</h2>
+        <div id="today"></div>
+      </article>
+      <article class="card">
+        <h2>Yesterday</h2>
+        <div id="yesterday"></div>
+      </article>
+    </section>
+
+    <section class="card chart-card">
+      <h2>Cumulative meters</h2>
+      <div class="legend">
+        <span><i class="l"></i>Luke</span>
+        <span><i class="m"></i>Mike</span>
+      </div>
+      <div id="chart"></div>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <h2>Last workout</h2>
+        <div class="last-grid" id="last-workouts"></div>
+      </article>
+      <article class="card">
+        <h2>Projected finish</h2>
+        <div class="proj-grid" id="projected"></div>
+        <p class="note" id="proj-note"></p>
+      </article>
+    </section>
+
+    <footer id="footer"></footer>
+  </div>
+  <script>
+    const fmt = new Intl.NumberFormat("en-US");
+    const fmtDate = (iso) => {
+      if (!iso) return "";
+      const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+        month: "short", day: "numeric", timeZone: "UTC"
+      });
+    };
+    const fmtWhen = (raw) => {
+      if (!raw) return "";
+      const datePart = raw.split(" ")[0];
+      const timePart = (raw.split(" ")[1] || "").slice(0, 5);
+      return timePart ? `${fmtDate(datePart)} · ${timePart}` : fmtDate(datePart);
+    };
+
+    function metersRow(name, cls, n) {
+      return `<div class="stat-row"><span class="who ${cls}">${name}</span><span>${fmt.format(n || 0)} m</span></div>`;
+    }
+
+    function drawChart(series, projected) {
+      const host = document.getElementById("chart");
+      if (!series || !series.length) {
+        host.innerHTML = `<p class="note">No workouts yet in the challenge window.</p>`;
+        return;
+      }
+      const W = 900, H = 340;
+      const pad = { l: 58, r: 24, t: 18, b: 42 };
+      const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+      const maxV = Math.max(
+        1,
+        ...series.map(d => Math.max(d.luke_cum, d.mike_cum)),
+        projected ? Math.max(projected.luke || 0, projected.mike || 0) : 0
+      );
+      const niceMax = Math.ceil(maxV / 1000) * 1000 || 1000;
+      const x = (i, n) => pad.l + (n <= 1 ? iw / 2 : (i / (n - 1)) * iw);
+      const y = (v) => pad.t + ih - (v / niceMax) * ih;
+      const pts = (key) => series.map((d, i) => `${x(i, series.length).toFixed(1)},${y(d[key]).toFixed(1)}`).join(" ");
+      const area = (key) => {
+        const line = pts(key);
+        const last = x(series.length - 1, series.length).toFixed(1);
+        const first = x(0, series.length).toFixed(1);
+        const base = (pad.t + ih).toFixed(1);
+        return `${first},${base} ${line} ${last},${base}`;
+      };
+      const ticks = 4;
+      let grid = "";
+      for (let i = 0; i <= ticks; i++) {
+        const v = (niceMax / ticks) * i;
+        const yy = y(v).toFixed(1);
+        grid += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${yy}" y2="${yy}" stroke="#e2d8c8" stroke-width="1"/>`;
+        grid += `<text x="${pad.l - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="#5c6b63" font-family="Figtree, sans-serif">${fmt.format(v)}</text>`;
+      }
+      const step = series.length > 16 ? Math.ceil(series.length / 8) : 1;
+      let axis = "";
+      series.forEach((d, i) => {
+        if (i % step !== 0 && i !== series.length - 1) return;
+        axis += `<text x="${x(i, series.length).toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="11" fill="#5c6b63" font-family="Figtree, sans-serif">${fmtDate(d.date)}</text>`;
+      });
+      host.innerHTML = `
+        <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative meters for Luke and Mike">
+          ${grid}
+          <polygon points="${area("luke_cum")}" fill="rgba(30,107,106,0.12)"/>
+          <polygon points="${area("mike_cum")}" fill="rgba(196,106,58,0.10)"/>
+          <polyline points="${pts("luke_cum")}" fill="none" stroke="#1e6b6a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="${pts("mike_cum")}" fill="none" stroke="#c46a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          ${axis}
+        </svg>`;
+    }
+
+    function render(data) {
+      const days = data.days_left;
+      document.getElementById("days-left").textContent =
+        days === 0 ? "The challenge window has closed." :
+        days === 1 ? "1 day left, including today." :
+        `${days} days left, including today.`;
+
+      const gapText = document.getElementById("gap-text");
+      document.getElementById("gap-banner").hidden = false;
+      if (data.leader === "tie") {
+        gapText.textContent = "It's a tie.";
+      } else {
+        gapText.textContent = `${data.leader} leads by ${fmt.format(data.gap)} m`;
+      }
+
+      document.getElementById("total-luke").innerHTML = `${fmt.format(data.totals.luke)}<span>m</span>`;
+      document.getElementById("total-mike").innerHTML = `${fmt.format(data.totals.mike)}<span>m</span>`;
+      document.getElementById("card-luke").classList.toggle("leader", data.leader === "Luke");
+      document.getElementById("card-mike").classList.toggle("leader", data.leader === "Mike");
+      document.getElementById("tag-luke").textContent = data.leader === "Luke" ? "In the lead" : "\u00a0";
+      document.getElementById("tag-mike").textContent = data.leader === "Mike" ? "In the lead" : "\u00a0";
+
+      const dayBlock = (block) => `
+        <div class="note" style="margin-top:0;margin-bottom:8px">${fmtDate(block.date)}</div>
+        ${metersRow("Luke", "luke", block.luke)}
+        ${metersRow("Mike", "mike", block.mike)}
+      `;
+      document.getElementById("today").innerHTML = dayBlock(data.today);
+      document.getElementById("yesterday").innerHTML = dayBlock(data.yesterday);
+
+      const lw = (person, key) => {
+        const w = data.last_workouts && data.last_workouts[key];
+        if (!w) return `<div class="mini"><div class="k">${person}</div><div class="v">No workout yet</div></div>`;
+        return `<div class="mini"><div class="k">${person}</div>
+          <div class="v">${fmt.format(w.meters)} m · ${w.type}</div>
+          <div class="d">${fmtWhen(w.date)}${w.duration ? " · " + w.duration : ""}</div></div>`;
+      };
+      document.getElementById("last-workouts").innerHTML = lw("Luke", "luke") + lw("Mike", "mike");
+
+      const p = data.projected || {};
+      document.getElementById("projected").innerHTML = `
+        <div class="mini"><div class="k">Luke</div><div class="v">${fmt.format(p.luke || 0)} m</div>
+          <div class="d">${fmt.format(p.luke_pace || 0)} m / day pace</div></div>
+        <div class="mini"><div class="k">Mike</div><div class="v">${fmt.format(p.mike || 0)} m</div>
+          <div class="d">${fmt.format(p.mike_pace || 0)} m / day pace</div></div>`;
+      const remain = p.days_remaining;
+      document.getElementById("proj-note").textContent =
+        `At each person’s average over the last ${ (p.pace_window_days || []).length || 3 } days, carried through December 24 (${remain} day${remain === 1 ? "" : "s"} after today).`;
+
+      drawChart(data.by_day || [], p);
+
+      const updated = data.updated_at
+        ? new Date(data.updated_at).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+        : "";
+      document.getElementById("footer").textContent =
+        updated ? `Updated ${updated} Pacific time. Meters and workout types only.` : "Meters and workout types only.";
+    }
+
+    fetch("data.json", { cache: "no-store" })
+      .then((r) => {
+        if (!r.ok) throw new Error("Could not load standings.");
+        return r.json();
+      })
+      .then(render)
+      .catch((err) => {
+        const el = document.getElementById("error");
+        el.hidden = false;
+        el.textContent = "Standings haven’t loaded yet. Please check back in a moment.";
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

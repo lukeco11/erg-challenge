@@ -1,0 +1,60 @@
+{
+  "updated_at": "2026-11-27T08:51:17-08:00",
+  "timezone": "America/Los_Angeles",
+  "challenge_start": "2026-11-26",
+  "challenge_end": "2026-12-24",
+  "days_left": 28,
+  "leader": "Luke",
+  "gap": 10000,
+  "totals": {
+    "luke": 10000,
+    "mike": 0
+  },
+  "today": {
+    "date": "2026-11-27",
+    "luke": 0,
+    "mike": 0
+  },
+  "yesterday": {
+    "date": "2026-11-26",
+    "luke": 10000,
+    "mike": 0
+  },
+  "last_workouts": {
+    "luke": {
+      "meters": 10000,
+      "type": "RowErg",
+      "date": "2026-11-26 14:38:00",
+      "duration": "43:55",
+      "duration_seconds": 2635
+    },
+    "mike": null
+  },
+  "projected": {
+    "luke": 145000,
+    "mike": 0,
+    "luke_pace": 5000,
+    "mike_pace": 0,
+    "pace_window_days": [
+      "2026-11-26",
+      "2026-11-27"
+    ],
+    "days_remaining": 27
+  },
+  "by_day": [
+    {
+      "date": "2026-11-26",
+      "luke": 10000,
+      "mike": 0,
+      "luke_cum": 10000,
+      "mike_cum": 0
+    },
+    {
+      "date": "2026-11-27",
+      "luke": 0,
+      "mike": 0,
+      "luke_cum": 10000,
+      "mike_cum": 0
+    }
+  ]
+}
