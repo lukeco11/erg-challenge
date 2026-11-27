@@ -1,13 +1,20 @@
 {
-  "updated_at": "2026-11-27T08:51:17-08:00",
+  "updated_at": "2026-11-27T10:13:20-08:00",
+  "update_cadence": "hourly",
   "timezone": "America/Los_Angeles",
   "challenge_start": "2026-11-26",
   "challenge_end": "2026-12-24",
   "days_left": 28,
+  "days_elapsed": 2,
+  "days_total": 29,
   "leader": "Luke",
   "gap": 10000,
   "totals": {
     "luke": 10000,
+    "mike": 0
+  },
+  "totals_with_rest": {
+    "luke": 10577,
     "mike": 0
   },
   "today": {
@@ -23,14 +30,24 @@
   "last_workouts": {
     "luke": {
       "meters": 10000,
+      "rest_meters": 577,
       "type": "RowErg",
       "date": "2026-11-26 14:38:00",
-      "duration": "43:55",
-      "duration_seconds": 2635
+      "duration": "43:55.9",
+      "duration_seconds": 2635.9
     },
     "mike": null
   },
   "projected": {
+    "luke": 145000,
+    "mike": 0,
+    "luke_pace": 5000.0,
+    "mike_pace": 0.0,
+    "method": "elapsed_average",
+    "days_elapsed": 2,
+    "days_total": 29
+  },
+  "projected_recent": {
     "luke": 145000,
     "mike": 0,
     "luke_pace": 5000,
@@ -46,15 +63,779 @@
       "date": "2026-11-26",
       "luke": 10000,
       "mike": 0,
+      "luke_rest": 577,
+      "mike_rest": 0,
       "luke_cum": 10000,
-      "mike_cum": 0
+      "mike_cum": 0,
+      "gap": 10000
     },
     {
       "date": "2026-11-27",
       "luke": 0,
       "mike": 0,
+      "luke_rest": 0,
+      "mike_rest": 0,
       "luke_cum": 10000,
-      "mike_cum": 0
+      "mike_cum": 0,
+      "gap": 10000
     }
-  ]
+  ],
+  "projected_series": [
+    {
+      "date": "2026-11-28",
+      "luke": 15000,
+      "mike": 0
+    },
+    {
+      "date": "2026-11-29",
+      "luke": 20000,
+      "mike": 0
+    },
+    {
+      "date": "2026-11-30",
+      "luke": 25000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-01",
+      "luke": 30000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-02",
+      "luke": 35000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-03",
+      "luke": 40000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-04",
+      "luke": 45000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-05",
+      "luke": 50000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-06",
+      "luke": 55000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-07",
+      "luke": 60000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-08",
+      "luke": 65000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-09",
+      "luke": 70000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-10",
+      "luke": 75000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-11",
+      "luke": 80000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-12",
+      "luke": 85000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-13",
+      "luke": 90000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-14",
+      "luke": 95000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-15",
+      "luke": 100000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-16",
+      "luke": 105000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-17",
+      "luke": 110000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-18",
+      "luke": 115000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-19",
+      "luke": 120000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-20",
+      "luke": 125000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-21",
+      "luke": 130000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-22",
+      "luke": 135000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-23",
+      "luke": 140000,
+      "mike": 0
+    },
+    {
+      "date": "2026-12-24",
+      "luke": 145000,
+      "mike": 0
+    }
+  ],
+  "people": {
+    "luke": {
+      "total_work": 10000,
+      "rest_meters": 577,
+      "total_with_rest": 10577,
+      "avg_per_day": 5000.0,
+      "projected_finish": 145000,
+      "days_active": 1,
+      "days_elapsed": 2,
+      "days_left": 28,
+      "current_streak": 1,
+      "longest_streak": 1,
+      "best_day": {
+        "date": "2026-11-26",
+        "meters": 10000
+      },
+      "longest_workout": {
+        "meters": 10000,
+        "type": "RowErg",
+        "date": "2026-11-26 14:38:00",
+        "duration": "43:55.9",
+        "duration_seconds": 2635.9
+      },
+      "workout_count": 1,
+      "avg_workout_meters": 10000,
+      "avg_workout_seconds": 2635.9,
+      "avg_workout_duration": "43:55.9",
+      "pace": {
+        "rower": {
+          "seconds": 131.795,
+          "formatted": "2:11.8",
+          "label": "RowErg"
+        },
+        "skierg": null
+      },
+      "avg_stroke_rate": 20.0,
+      "total_work_seconds": 2635.9,
+      "total_work_duration": "43:55.9",
+      "total_with_rest_seconds": 2985.9,
+      "total_with_rest_duration": "49:45.9",
+      "split": {
+        "RowErg": 10000,
+        "SkiErg": 0
+      },
+      "by_weekday": {
+        "Mon": 0,
+        "Tue": 0,
+        "Wed": 0,
+        "Thu": 10000,
+        "Fri": 0,
+        "Sat": 0,
+        "Sun": 0
+      },
+      "by_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "heatmap": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "this_week": 10000,
+      "last_week": 0,
+      "milestones": [
+        {
+          "meters": 10000,
+          "label": "10,000 m",
+          "holiday": false,
+          "reached": true,
+          "progress": 1.0,
+          "remaining": 0
+        },
+        {
+          "meters": 25000,
+          "label": "25,000 m",
+          "holiday": false,
+          "reached": false,
+          "progress": 0.4,
+          "remaining": 15000
+        },
+        {
+          "meters": 50000,
+          "label": "50,000 m",
+          "holiday": false,
+          "reached": false,
+          "progress": 0.2,
+          "remaining": 40000
+        },
+        {
+          "meters": 100000,
+          "label": "100,000 m",
+          "holiday": true,
+          "reached": false,
+          "progress": 0.1,
+          "remaining": 90000
+        },
+        {
+          "meters": 200000,
+          "label": "200,000 m",
+          "holiday": true,
+          "reached": false,
+          "progress": 0.05,
+          "remaining": 190000
+        }
+      ],
+      "has_workouts": true,
+      "meters_to_overtake": 0,
+      "required_to_win": {
+        "opponent": "Mike",
+        "opponent_projected": 0,
+        "meters_needed": 0,
+        "per_day": 0,
+        "already_on_track": true
+      }
+    },
+    "mike": {
+      "total_work": 0,
+      "rest_meters": 0,
+      "total_with_rest": 0,
+      "avg_per_day": 0.0,
+      "projected_finish": 0,
+      "days_active": 0,
+      "days_elapsed": 2,
+      "days_left": 28,
+      "current_streak": 0,
+      "longest_streak": 0,
+      "best_day": null,
+      "longest_workout": null,
+      "workout_count": 0,
+      "avg_workout_meters": null,
+      "avg_workout_seconds": null,
+      "avg_workout_duration": null,
+      "pace": {
+        "rower": null,
+        "skierg": null
+      },
+      "avg_stroke_rate": null,
+      "total_work_seconds": 0.0,
+      "total_work_duration": "0:00.0",
+      "total_with_rest_seconds": 0.0,
+      "total_with_rest_duration": "0:00.0",
+      "split": {
+        "RowErg": 0,
+        "SkiErg": 0
+      },
+      "by_weekday": {
+        "Mon": 0,
+        "Tue": 0,
+        "Wed": 0,
+        "Thu": 0,
+        "Fri": 0,
+        "Sat": 0,
+        "Sun": 0
+      },
+      "by_hour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "heatmap": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "this_week": 0,
+      "last_week": 0,
+      "milestones": [
+        {
+          "meters": 10000,
+          "label": "10,000 m",
+          "holiday": false,
+          "reached": false,
+          "progress": 0.0,
+          "remaining": 10000
+        },
+        {
+          "meters": 25000,
+          "label": "25,000 m",
+          "holiday": false,
+          "reached": false,
+          "progress": 0.0,
+          "remaining": 25000
+        },
+        {
+          "meters": 50000,
+          "label": "50,000 m",
+          "holiday": false,
+          "reached": false,
+          "progress": 0.0,
+          "remaining": 50000
+        },
+        {
+          "meters": 100000,
+          "label": "100,000 m",
+          "holiday": true,
+          "reached": false,
+          "progress": 0.0,
+          "remaining": 100000
+        },
+        {
+          "meters": 200000,
+          "label": "200,000 m",
+          "holiday": true,
+          "reached": false,
+          "progress": 0.0,
+          "remaining": 200000
+        }
+      ],
+      "has_workouts": false,
+      "meters_to_overtake": 10001,
+      "required_to_win": {
+        "opponent": "Luke",
+        "opponent_projected": 145000,
+        "meters_needed": 145001,
+        "per_day": 5179,
+        "already_on_track": false
+      }
+    }
+  }
 }

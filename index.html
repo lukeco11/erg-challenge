@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Holiday Erg Challenge · Luke &amp; Mike</title>
-  <meta name="description" content="Luke and Mike’s 2026 Holiday Erg Challenge: combined RowErg and SkiErg meters, November 26 through December 24.">
+  <meta name="description" content="Luke and Mike’s 2026 Holiday Erg Challenge analytics: official work meters, rest-inclusive totals, pace, streaks, and a projected finish on December 24.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,157 +37,116 @@
       min-height: 100vh;
       line-height: 1.45;
     }
-    .wrap {
-      width: min(980px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 28px 0 56px;
-    }
-    header { text-align: center; margin-bottom: 28px; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 22px 0 64px; }
+    header { text-align: center; margin-bottom: 22px; }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--pine);
+      display: inline-flex; align-items: center; gap: 8px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      font-size: 0.72rem; font-weight: 600; color: var(--pine);
       background: rgba(31, 74, 56, 0.08);
       border: 1px solid rgba(31, 74, 56, 0.12);
-      border-radius: 999px;
-      padding: 6px 12px;
-      margin-bottom: 14px;
+      border-radius: 999px; padding: 6px 12px; margin-bottom: 12px;
     }
     h1 {
       font-family: "Fraunces", Georgia, serif;
-      font-weight: 650;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      letter-spacing: -0.03em;
-      margin: 0 0 8px;
-      color: var(--pine);
+      font-weight: 650; font-size: clamp(2rem, 5vw, 3.15rem);
+      letter-spacing: -0.03em; margin: 0 0 8px; color: var(--pine);
     }
-    .sub {
-      color: var(--muted);
-      margin: 0;
-      font-size: 1.02rem;
-    }
-    .days-left {
-      margin-top: 14px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .gap-banner {
+    .sub { color: var(--muted); margin: 0 auto 10px; max-width: 38rem; font-size: 1.02rem; }
+    .meta-line { color: var(--ink); font-weight: 600; margin-top: 8px; }
+    .meta-line .cadence { color: var(--muted); font-weight: 500; }
+    .gap-banner, .card {
       background: var(--card);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
       border-radius: var(--radius);
-      padding: 18px 22px;
-      text-align: center;
-      margin-bottom: 18px;
     }
-    .gap-banner .label { color: var(--muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+    .gap-banner { padding: 16px 22px; text-align: center; margin-bottom: 16px; }
+    .gap-banner .label, .k, .section-k {
+      color: var(--muted); font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
     .gap-banner .value {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.4rem, 3.2vw, 2rem);
-      margin-top: 4px;
+      font-size: clamp(1.4rem, 3.2vw, 2rem); margin-top: 4px;
     }
-    .board {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px 20px 18px;
+    .board, .split, .triple, .quad { display: grid; gap: 14px; margin-bottom: 16px; }
+    .board { grid-template-columns: 1fr 1fr; }
+    .split { grid-template-columns: 1fr 1fr; }
+    .triple { grid-template-columns: 1fr 1fr 1fr; }
+    .quad { grid-template-columns: 1fr 1fr 1fr 1fr; }
+    .card { padding: 18px 18px 16px; }
+    h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.2rem; margin: 0 0 12px; color: var(--pine);
     }
     .person { position: relative; overflow: hidden; }
     .person.leader { box-shadow: var(--shadow), 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
-    .person .name {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.55rem;
-      margin: 0 0 2px;
-    }
+    .person .name { font-family: "Fraunces", Georgia, serif; font-size: 1.55rem; margin: 0 0 2px; }
     .person .tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); min-height: 1em; margin-bottom: 8px;
     }
-    .meters {
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
+    .meters { font-variant-numeric: tabular-nums; font-weight: 700; font-size: clamp(1.7rem, 3.6vw, 2.35rem); letter-spacing: -0.03em; }
     .meters span { font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
+    .person .fine { color: var(--muted); margin-top: 6px; font-size: 0.92rem; }
     .luke { --accent: var(--luke); }
     .mike { --accent: var(--mike); }
     .person.luke { background: linear-gradient(180deg, var(--luke-soft), var(--card) 48%); }
     .person.mike { background: linear-gradient(180deg, var(--mike-soft), var(--card) 48%); }
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+    .stat { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #fffcf7; }
+    .stat .v { font-weight: 700; font-size: 1.2rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .stat .d, .note, .empty { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    .empty { font-style: italic; margin: 0; }
+    .stat-row, .kv {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 8px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums;
     }
-    h2 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.15rem;
-      margin: 0 0 12px;
-      color: var(--pine);
-    }
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--line);
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-row:last-child { border-bottom: 0; }
+    .kv:last-child, .stat-row:last-child { border-bottom: 0; }
     .who { font-weight: 600; }
     .who.luke { color: var(--luke); }
     .who.mike { color: var(--mike); }
-    .chart-card { margin-bottom: 18px; }
-    svg.chart { width: 100%; height: auto; display: block; }
-    .legend { display: flex; gap: 16px; justify-content: flex-end; margin-bottom: 8px; font-size: 0.85rem; }
+    .legend { display: flex; gap: 16px; justify-content: flex-end; margin-bottom: 8px; font-size: 0.85rem; flex-wrap: wrap; }
     .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
     .legend .l { background: var(--luke); }
     .legend .m { background: var(--mike); }
-    .proj-grid, .last-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .legend .dash { border-top: 3px dashed; height: 0; background: none; width: 18px; display: inline-block; }
+    .legend .dash.l { border-color: var(--luke); }
+    .legend .dash.m { border-color: var(--mike); }
+    svg.chart { width: 100%; height: auto; display: block; }
+    .bar-wrap { display: flex; align-items: flex-end; gap: 3px; height: 160px; }
+    .bar-day { flex: 1; display: flex; gap: 2px; align-items: flex-end; min-width: 0; position: relative; }
+    .bar { width: 50%; border-radius: 3px 3px 0 0; min-height: 0; }
+    .bar.luke { background: var(--luke); }
+    .bar.mike { background: var(--mike); }
+    .bar-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; margin-top: 4px; }
+    .bars { padding-bottom: 22px; overflow-x: auto; }
+    .split-bar { display: flex; height: 16px; border-radius: 999px; overflow: hidden; background: var(--line); margin: 8px 0 4px; }
+    .split-bar span { display: block; height: 100%; }
+    .split-bar .r { background: var(--accent); }
+    .split-bar .s { background: color-mix(in srgb, var(--accent) 55%, #e8d5a8); }
+    .heat { display: grid; grid-template-columns: 36px repeat(6, 1fr); gap: 3px; font-size: 10px; }
+    .heat .hcell { height: 18px; border-radius: 3px; background: var(--line); }
+    .heat .axis { color: var(--muted); display: flex; align-items: center; }
+    .heat .colhead { text-align: center; color: var(--muted); }
+    .milestone { margin: 8px 0 12px; }
+    .milestone .row { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
+    .track { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .track > div { height: 100%; border-radius: 99px; background: var(--accent); }
+    .badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; border-radius: 999px; padding: 2px 7px; margin-left: 6px;
+      background: rgba(196, 162, 101, 0.22); color: #7a5b20;
     }
-    .mini {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      background: #fffcf7;
-    }
-    .mini .k { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-    .mini .v { font-weight: 700; font-size: 1.15rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .mini .d { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
-    .note { color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      margin-top: 8px;
-    }
+    .badge.on { background: rgba(31, 74, 56, 0.16); color: var(--pine); }
+    footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 10px; }
     .err { color: #8a2d16; background: #fde8df; border-radius: 12px; padding: 12px 14px; }
+    @media (max-width: 860px) {
+      .triple, .quad { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 680px) {
-      .board, .split, .proj-grid, .last-grid { grid-template-columns: 1fr; }
-      .wrap { width: min(980px, calc(100% - 24px)); padding-top: 20px; }
+      .board, .split, .triple, .quad { grid-template-columns: 1fr; }
+      .wrap { width: min(1120px, calc(100% - 24px)); padding-top: 16px; }
     }
   </style>
 </head>
@@ -196,29 +155,33 @@
     <header>
       <div class="eyebrow">Holiday Erg Challenge · 2026</div>
       <h1>Luke &amp; Mike</h1>
-      <p class="sub">Combined RowErg and SkiErg meters, November 26 through December 24.</p>
-      <div class="days-left" id="days-left"></div>
+      <p class="sub">Combined RowErg and SkiErg work meters, November 26 through December 24. Rest meters are shown separately and are not part of the official score.</p>
+      <div class="meta-line" id="meta-line"></div>
     </header>
 
     <div id="error" hidden class="err"></div>
 
     <div class="gap-banner" id="gap-banner" hidden>
-      <div class="label">Current standings</div>
+      <div class="label">Official standings</div>
       <div class="value" id="gap-text"></div>
     </div>
 
     <section class="board">
       <article class="card person luke" id="card-luke">
-        <div class="tag" id="tag-luke"></div>
+        <div class="tag" id="tag-luke">&nbsp;</div>
         <h2 class="name">Luke</h2>
         <div class="meters" id="total-luke">—<span>m</span></div>
+        <div class="fine" id="rest-luke"></div>
       </article>
       <article class="card person mike" id="card-mike">
-        <div class="tag" id="tag-mike"></div>
+        <div class="tag" id="tag-mike">&nbsp;</div>
         <h2 class="name">Mike</h2>
         <div class="meters" id="total-mike">—<span>m</span></div>
+        <div class="fine" id="rest-mike"></div>
       </article>
     </section>
+
+    <section class="quad" id="key-stats"></section>
 
     <section class="split">
       <article class="card">
@@ -231,24 +194,72 @@
       </article>
     </section>
 
-    <section class="card chart-card">
-      <h2>Cumulative meters</h2>
+    <section class="card" style="margin-bottom:16px">
+      <h2>Cumulative race</h2>
       <div class="legend">
         <span><i class="l"></i>Luke</span>
         <span><i class="m"></i>Mike</span>
+        <span><i class="dash l"></i>Projected</span>
+        <span><i class="dash m"></i>Projected</span>
       </div>
-      <div id="chart"></div>
+      <div id="chart-cum"></div>
+      <p class="note" id="proj-note"></p>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <h2>Daily meters</h2>
+        <div class="legend"><span><i class="l"></i>Luke</span><span><i class="m"></i>Mike</span></div>
+        <div class="bars" id="chart-daily"></div>
+      </article>
+      <article class="card">
+        <h2>Gap history</h2>
+        <p class="note" style="margin-top:0">Positive means Luke is ahead; negative means Mike is ahead.</p>
+        <div id="chart-gap"></div>
+      </article>
+    </section>
+
+    <section class="split">
+      <article class="card luke" id="pace-luke"></article>
+      <article class="card mike" id="pace-mike"></article>
+    </section>
+
+    <section class="split">
+      <article class="card luke" id="consist-luke"></article>
+      <article class="card mike" id="consist-mike"></article>
+    </section>
+
+    <section class="split">
+      <article class="card luke" id="week-luke"></article>
+      <article class="card mike" id="week-mike"></article>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <h2>Meters by weekday</h2>
+        <div id="weekdays"></div>
+      </article>
+      <article class="card">
+        <h2>Time of day</h2>
+        <p class="note" style="margin-top:0">Work meters by weekday and time of day (Pacific).</p>
+        <div id="heatmaps"></div>
+      </article>
+    </section>
+
+    <section class="split">
+      <article class="card luke" id="targets-luke"></article>
+      <article class="card mike" id="targets-mike"></article>
     </section>
 
     <section class="split">
       <article class="card">
         <h2>Last workout</h2>
-        <div class="last-grid" id="last-workouts"></div>
+        <div class="split" style="margin:0" id="last-workouts"></div>
       </article>
       <article class="card">
-        <h2>Projected finish</h2>
-        <div class="proj-grid" id="projected"></div>
-        <p class="note" id="proj-note"></p>
+        <h2>Holiday milestones</h2>
+        <p class="note" style="margin-top:0">Concept2 holiday marks sit at 100,000 m and 200,000 m. Official work meters only.</p>
+        <div id="milestones"></div>
       </article>
     </section>
 
@@ -256,12 +267,21 @@
   </div>
   <script>
     const fmt = new Intl.NumberFormat("en-US");
+    const fmt1 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+    const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+    const BUCKETS = [
+      { key: "Night", hours: [0,1,2,3,4] },
+      { key: "Early", hours: [5,6,7] },
+      { key: "Morning", hours: [8,9,10,11] },
+      { key: "Afternoon", hours: [12,13,14,15,16] },
+      { key: "Evening", hours: [17,18,19,20] },
+      { key: "Late", hours: [21,22,23] }
+    ];
+
     const fmtDate = (iso) => {
       if (!iso) return "";
       const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
-      return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
-        month: "short", day: "numeric", timeZone: "UTC"
-      });
+      return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
     };
     const fmtWhen = (raw) => {
       if (!raw) return "";
@@ -269,124 +289,351 @@
       const timePart = (raw.split(" ")[1] || "").slice(0, 5);
       return timePart ? `${fmtDate(datePart)} · ${timePart}` : fmtDate(datePart);
     };
+    const meters = (n) => `${fmt.format(Math.round(n || 0))} m`;
+    const whoRow = (name, cls, n, suffix="") =>
+      `<div class="stat-row"><span class="who ${cls}">${name}</span><span>${meters(n)}${suffix}</span></div>`;
+    const empty = (msg="No workouts yet") => `<p class="empty">${msg}</p>`;
+    const person = (data, key) => (data.people && data.people[key]) || {};
 
-    function metersRow(name, cls, n) {
-      return `<div class="stat-row"><span class="who ${cls}">${name}</span><span>${fmt.format(n || 0)} m</span></div>`;
+    function keyStats(data) {
+      const L = person(data, "luke"), M = person(data, "mike");
+      const cell = (label, luke, mike, subL="", subM="") => `
+        <article class="card">
+          <h2 style="font-size:1.05rem">${label}</h2>
+          ${whoRow("Luke","luke", null)}
+          <div class="stat-row"><span class="who luke">Luke</span><span>${luke}${subL ? `<div class="note" style="margin:0;text-align:right">${subL}</div>` : ""}</span></div>
+          <div class="stat-row"><span class="who mike">Mike</span><span>${mike}${subM ? `<div class="note" style="margin:0;text-align:right">${subM}</div>` : ""}</span></div>
+        </article>`;
+      // cleaner cells:
+      const cell2 = (label, a, b) => `
+        <article class="card">
+          <div class="k">${label}</div>
+          <div class="kv"><span class="who luke">Luke</span><span>${a}</span></div>
+          <div class="kv"><span class="who mike">Mike</span><span>${b}</span></div>
+        </article>`;
+      const avg = (p) => p.has_workouts || p.total_work ? `${fmt1.format(p.avg_per_day || 0)} m` : "—";
+      const proj = (p) => p.has_workouts || p.total_work ? meters(p.projected_finish) : "—";
+      const rest = (p) => p.has_workouts || (p.rest_meters||0) ? meters(p.total_with_rest) : "—";
+      const active = (p) => `${p.days_active || 0} of ${p.days_elapsed || data.days_elapsed || 0}`;
+      document.getElementById("key-stats").innerHTML =
+        cell2("Including rest meters", rest(L), rest(M)) +
+        cell2("Average per day elapsed", avg(L), avg(M)) +
+        cell2("Projected Dec 24 finish", proj(L), proj(M)) +
+        cell2("Days active", active(L), active(M));
     }
 
-    function drawChart(series, projected) {
-      const host = document.getElementById("chart");
+    function drawLineChart(host, series, opts) {
       if (!series || !series.length) {
-        host.innerHTML = `<p class="note">No workouts yet in the challenge window.</p>`;
+        host.innerHTML = empty("Nothing to chart yet.");
         return;
       }
-      const W = 900, H = 340;
-      const pad = { l: 58, r: 24, t: 18, b: 42 };
+      const W = 900, H = 320;
+      const pad = { l: 58, r: 20, t: 16, b: 42 };
       const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
-      const maxV = Math.max(
-        1,
-        ...series.map(d => Math.max(d.luke_cum, d.mike_cum)),
-        projected ? Math.max(projected.luke || 0, projected.mike || 0) : 0
-      );
+      const maxV = Math.max(1, ...(opts.maxOf || [0]));
       const niceMax = Math.ceil(maxV / 1000) * 1000 || 1000;
-      const x = (i, n) => pad.l + (n <= 1 ? iw / 2 : (i / (n - 1)) * iw);
-      const y = (v) => pad.t + ih - (v / niceMax) * ih;
-      const pts = (key) => series.map((d, i) => `${x(i, series.length).toFixed(1)},${y(d[key]).toFixed(1)}`).join(" ");
-      const area = (key) => {
-        const line = pts(key);
-        const last = x(series.length - 1, series.length).toFixed(1);
-        const first = x(0, series.length).toFixed(1);
-        const base = (pad.t + ih).toFixed(1);
-        return `${first},${base} ${line} ${last},${base}`;
-      };
+      const n = series.length;
+      const x = (i) => pad.l + (n <= 1 ? iw / 2 : (i / (n - 1)) * iw);
+      const y = (v) => pad.t + ih - ((v - (opts.yMin || 0)) / (niceMax - (opts.yMin || 0) || 1)) * ih;
       const ticks = 4;
       let grid = "";
       for (let i = 0; i <= ticks; i++) {
-        const v = (niceMax / ticks) * i;
+        const v = (opts.yMin || 0) + ((niceMax - (opts.yMin || 0)) / ticks) * i;
         const yy = y(v).toFixed(1);
-        grid += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${yy}" y2="${yy}" stroke="#e2d8c8" stroke-width="1"/>`;
-        grid += `<text x="${pad.l - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="#5c6b63" font-family="Figtree, sans-serif">${fmt.format(v)}</text>`;
+        grid += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="#e2d8c8" stroke-width="1"/>`;
+        grid += `<text x="${pad.l-8}" y="${Number(yy)+4}" text-anchor="end" font-size="11" fill="#5c6b63" font-family="Figtree,sans-serif">${fmt.format(Math.round(v))}</text>`;
       }
-      const step = series.length > 16 ? Math.ceil(series.length / 8) : 1;
+      const step = n > 16 ? Math.ceil(n / 8) : Math.max(1, Math.ceil(n / 10));
       let axis = "";
       series.forEach((d, i) => {
-        if (i % step !== 0 && i !== series.length - 1) return;
-        axis += `<text x="${x(i, series.length).toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="11" fill="#5c6b63" font-family="Figtree, sans-serif">${fmtDate(d.date)}</text>`;
+        if (i % step !== 0 && i !== n - 1) return;
+        axis += `<text x="${x(i).toFixed(1)}" y="${H-16}" text-anchor="middle" font-size="11" fill="#5c6b63" font-family="Figtree,sans-serif">${fmtDate(d.date)}</text>`;
       });
-      host.innerHTML = `
-        <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative meters for Luke and Mike">
-          ${grid}
-          <polygon points="${area("luke_cum")}" fill="rgba(30,107,106,0.12)"/>
-          <polygon points="${area("mike_cum")}" fill="rgba(196,106,58,0.10)"/>
-          <polyline points="${pts("luke_cum")}" fill="none" stroke="#1e6b6a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-          <polyline points="${pts("mike_cum")}" fill="none" stroke="#c46a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-          ${axis}
-        </svg>`;
+      const path = (pts) => pts.map((p,i) => (i?"L":"M")+x(p.i).toFixed(1)+","+y(p.v).toFixed(1)).join(" ");
+      let lines = opts.lines.map(line => {
+        const pts = line.pts;
+        if (!pts.length) return "";
+        const dash = line.dash ? `stroke-dasharray="7 6"` : "";
+        const width = line.dash ? 2.2 : 3;
+        return `<path d="${path(pts)}" fill="none" stroke="${line.color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" ${dash}/>`;
+      }).join("");
+      let zero = "";
+      if (opts.yMin && opts.yMin < 0) {
+        const zy = y(0).toFixed(1);
+        zero = `<line x1="${pad.l}" x2="${W-pad.r}" y1="${zy}" y2="${zy}" stroke="#1b2b24" stroke-opacity="0.25" stroke-width="1"/>`;
+      }
+      host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label||"Chart"}">${grid}${zero}${lines}${axis}</svg>`;
+    }
+
+    function drawCumulative(data) {
+      const actual = data.by_day || [];
+      const future = data.projected_series || [];
+      const allDates = actual.map(d => d.date).concat(future.map(d => d.date));
+      const series = allDates.map((date, i) => ({ date, i }));
+      const index = Object.fromEntries(series.map((d,i) => [d.date, i]));
+      const lastAct = actual.length ? actual[actual.length-1] : null;
+      const lukeAct = actual.map((d,i) => ({ i, v: d.luke_cum }));
+      const mikeAct = actual.map((d,i) => ({ i, v: d.mike_cum }));
+      const lukeProj = [];
+      const mikeProj = [];
+      if (lastAct) {
+        lukeProj.push({ i: index[lastAct.date], v: lastAct.luke_cum });
+        mikeProj.push({ i: index[lastAct.date], v: lastAct.mike_cum });
+      }
+      future.forEach(d => {
+        if (index[d.date] != null) {
+          lukeProj.push({ i: index[d.date], v: d.luke });
+          mikeProj.push({ i: index[d.date], v: d.mike });
+        }
+      });
+      const maxV = Math.max(1,
+        ...actual.map(d => Math.max(d.luke_cum, d.mike_cum)),
+        ...future.map(d => Math.max(d.luke || 0, d.mike || 0)));
+      drawLineChart(document.getElementById("chart-cum"), series, {
+        label: "Cumulative official meters with projection to December 24",
+        maxOf: [maxV],
+        lines: [
+          { color: "#1e6b6a", pts: lukeAct },
+          { color: "#c46a3a", pts: mikeAct },
+          { color: "#1e6b6a", pts: lukeProj, dash: true },
+          { color: "#c46a3a", pts: mikeProj, dash: true }
+        ]
+      });
+      const p = data.projected || {};
+      const elapsed = data.days_elapsed || 0;
+      const total = data.days_total || 29;
+      document.getElementById("proj-note").textContent =
+        `Dashed lines carry each person’s average over the ${elapsed} day${elapsed===1?"":"s"} elapsed so far (${fmt1.format(p.luke_pace||0)} m and ${fmt1.format(p.mike_pace||0)} m per day) through all ${total} days, to December 24.`;
+    }
+
+    function drawDaily(data) {
+      const days = data.by_day || [];
+      const host = document.getElementById("chart-daily");
+      if (!days.length) { host.innerHTML = empty(); return; }
+      const maxV = Math.max(1, ...days.map(d => Math.max(d.luke, d.mike)));
+      host.innerHTML = `<div class="bar-wrap">${days.map((d,i) => {
+        const show = days.length <= 10 || i % Math.ceil(days.length/8) === 0 || i === days.length-1;
+        const lh = Math.max(d.luke ? 3 : 0, (d.luke / maxV) * 100);
+        const mh = Math.max(d.mike ? 3 : 0, (d.mike / maxV) * 100);
+        return `<div class="bar-day" title="${fmtDate(d.date)}: Luke ${fmt.format(d.luke)} m, Mike ${fmt.format(d.mike)} m">
+          <div class="bar luke" style="height:${lh}%"></div>
+          <div class="bar mike" style="height:${mh}%"></div>
+          ${show ? `<div class="bar-label">${fmtDate(d.date)}</div>` : ""}
+        </div>`;
+      }).join("")}</div>`;
+    }
+
+    function drawGap(data) {
+      const days = data.by_day || [];
+      const gaps = days.map(d => d.gap || ((d.luke_cum||0)-(d.mike_cum||0)));
+      const maxAbs = Math.max(1, ...gaps.map(g => Math.abs(g)));
+      drawLineChart(document.getElementById("chart-gap"), days, {
+        label: "Scoreboard gap over time",
+        maxOf: [maxAbs],
+        yMin: -maxAbs,
+        lines: [{ color: "#1f4a38", pts: days.map((d,i) => ({ i, v: gaps[i] })) }]
+      });
+    }
+
+    function paceCard(name, key, p, cls) {
+      const paceLine = (erg) => {
+        const row = p.pace && p.pace[erg];
+        if (!row || !row.formatted) return `<div class="kv"><span>${erg === "rower" ? "RowErg" : "SkiErg"} /500m</span><span>—</span></div>`;
+        return `<div class="kv"><span>${row.label} /500m</span><span>${row.formatted}</span></div>`;
+      };
+      const has = p.has_workouts;
+      document.getElementById(`pace-${key}`).innerHTML = `
+        <h2>${name}: time &amp; pace</h2>
+        ${has ? "" : empty()}
+        <div class="kv"><span>Time on the erg</span><span>${has ? p.total_work_duration : "—"}</span></div>
+        <div class="kv"><span>Including rest</span><span>${has ? p.total_with_rest_duration : "—"}</span></div>
+        ${paceLine("rower")}
+        ${paceLine("skierg")}
+        <div class="kv"><span>Average stroke rate</span><span>${p.avg_stroke_rate != null ? p.avg_stroke_rate + " spm" : "—"}</span></div>
+        <div class="kv"><span>Average piece</span><span>${p.avg_workout_meters != null ? meters(p.avg_workout_meters) + (p.avg_workout_duration ? " · " + p.avg_workout_duration : "") : "—"}</span></div>
+        <div class="kv"><span>Workouts</span><span>${p.workout_count || 0}</span></div>`;
+    }
+
+    function consistCard(name, key, p) {
+      const has = p.has_workouts;
+      const best = p.best_day ? `${meters(p.best_day.meters)} · ${fmtDate(p.best_day.date)}` : "—";
+      const longest = p.longest_workout
+        ? `${meters(p.longest_workout.meters)} · ${p.longest_workout.type} · ${p.longest_workout.duration}`
+        : "—";
+      document.getElementById(`consist-${key}`).innerHTML = `
+        <h2>${name}: consistency</h2>
+        ${has ? "" : empty()}
+        <div class="kv"><span>Current streak</span><span>${p.current_streak || 0} day${p.current_streak===1?"":"s"}</span></div>
+        <div class="kv"><span>Longest streak</span><span>${p.longest_streak || 0} day${p.longest_streak===1?"":"s"}</span></div>
+        <div class="kv"><span>Days active</span><span>${p.days_active || 0} of ${p.days_elapsed || 0}</span></div>
+        <div class="kv"><span>Best day</span><span>${best}</span></div>
+        <div class="kv"><span>Longest piece</span><span>${longest}</span></div>`;
+    }
+
+    function weekCard(name, key, p) {
+      const split = p.split || {};
+      const rower = split.RowErg || 0, ski = split.SkiErg || 0;
+      const tot = rower + ski;
+      const rPct = tot ? (rower / tot * 100) : 0;
+      document.getElementById(`week-${key}`).innerHTML = `
+        <h2>${name}: week &amp; split</h2>
+        ${p.has_workouts ? "" : empty()}
+        <div class="kv"><span>This week</span><span>${meters(p.this_week || 0)}</span></div>
+        <div class="kv"><span>Last week</span><span>${meters(p.last_week || 0)}</span></div>
+        <div class="k" style="margin-top:10px">RowErg vs SkiErg</div>
+        <div class="split-bar" style="--accent: ${key==="luke"?"#1e6b6a":"#c46a3a"}">
+          <span class="r" style="width:${rPct}%;background:${key==="luke"?"#1e6b6a":"#c46a3a"}"></span>
+          <span class="s" style="width:${100-rPct}%;background:${key==="luke"?"#7eb3a8":"#e2b08e"}"></span>
+        </div>
+        <div class="kv"><span>RowErg</span><span>${meters(rower)}</span></div>
+        <div class="kv"><span>SkiErg</span><span>${meters(ski)}</span></div>`;
+    }
+
+    function weekdayChart(data) {
+      const L = person(data,"luke").by_weekday || {};
+      const M = person(data,"mike").by_weekday || {};
+      const maxV = Math.max(1, ...DAYS.map(d => Math.max(L[d]||0, M[d]||0)));
+      document.getElementById("weekdays").innerHTML = `
+        <div class="legend"><span><i class="l"></i>Luke</span><span><i class="m"></i>Mike</span></div>
+        <div class="bars"><div class="bar-wrap">${DAYS.map(d => {
+          const lh = Math.max((L[d]||0) ? 3 : 0, ((L[d]||0)/maxV)*100);
+          const mh = Math.max((M[d]||0) ? 3 : 0, ((M[d]||0)/maxV)*100);
+          return `<div class="bar-day" title="${d}: Luke ${fmt.format(L[d]||0)} m, Mike ${fmt.format(M[d]||0)} m">
+            <div class="bar luke" style="height:${lh}%"></div>
+            <div class="bar mike" style="height:${mh}%"></div>
+            <div class="bar-label">${d}</div>
+          </div>`;
+        }).join("")}</div></div>`;
+    }
+
+    function heatmaps(data) {
+      const block = (name, key) => {
+        const p = person(data, key);
+        const grid = p.heatmap || [];
+        const bucketVals = DAYS.map((_, wd) => BUCKETS.map(b => {
+          const row = grid[wd] || [];
+          return b.hours.reduce((s,h) => s + (row[h]||0), 0);
+        }));
+        const maxV = Math.max(1, ...bucketVals.flat());
+        const color = key === "luke" ? [30,107,106] : [196,106,58];
+        let html = `<div class="k" style="margin:10px 0 6px">${name}</div>`;
+        if (!p.has_workouts) return html + empty();
+        html += `<div class="heat"><div></div>${BUCKETS.map(b => `<div class="colhead">${b.key}</div>`).join("")}`;
+        DAYS.forEach((d, wd) => {
+          html += `<div class="axis">${d}</div>`;
+          bucketVals[wd].forEach(v => {
+            const a = v ? (0.12 + 0.88 * (v / maxV)) : 0.08;
+            const bg = v ? `rgba(${color.join(",")},${a.toFixed(2)})` : "#efe8dc";
+            html += `<div class="hcell" title="${d} ${meters(v)}" style="background:${bg}"></div>`;
+          });
+        });
+        return html + `</div>`;
+      };
+      document.getElementById("heatmaps").innerHTML = block("Luke","luke") + block("Mike","mike");
+    }
+
+    function targetsCard(name, key, p, data) {
+      const t = p.required_to_win || {};
+      const overtake = p.meters_to_overtake || 0;
+      let nowLine, dailyLine;
+      if (!overtake) nowLine = "Already ahead on the official scoreboard.";
+      else nowLine = `${meters(overtake)} would take the lead today.`;
+      if (t.already_on_track) dailyLine = `On track to finish ahead if ${t.opponent} holds a ${meters(t.opponent_projected)} pace to December 24. No extra daily target.`;
+      else if (t.per_day == null) dailyLine = "The challenge window has closed.";
+      else dailyLine = `${meters(t.per_day)} per day remaining would finish 1 m ahead of ${t.opponent}’s projected ${meters(t.opponent_projected)}.`;
+      document.getElementById(`targets-${key}`).innerHTML = `
+        <h2>${name}: what’s needed</h2>
+        <p class="note" style="margin-top:0">${nowLine}</p>
+        <p class="note">${dailyLine}</p>`;
+    }
+
+    function lastWorkouts(data) {
+      const card = (name, key) => {
+        const w = data.last_workouts && data.last_workouts[key];
+        if (!w) return `<div class="stat"><div class="k">${name}</div>${empty()}</div>`;
+        const rest = w.rest_meters ? ` · ${fmt.format(w.rest_meters)} m rest` : "";
+        return `<div class="stat"><div class="k">${name}</div>
+          <div class="v">${fmt.format(w.meters)} m · ${w.type}</div>
+          <div class="d">${fmtWhen(w.date)}${w.duration ? " · " + w.duration : ""}${rest}</div></div>`;
+      };
+      document.getElementById("last-workouts").innerHTML = card("Luke","luke") + card("Mike","mike");
+    }
+
+    function milestones(data) {
+      const block = (name, key) => {
+        const p = person(data, key);
+        const items = (p.milestones || []).map(ms => {
+          const pct = Math.round((ms.progress || 0) * 100);
+          const badge = ms.holiday ? `<span class="badge ${ms.reached?"on":""}">Holiday</span>` : "";
+          const status = ms.reached ? "Reached" : `${meters(ms.remaining)} to go`;
+          return `<div class="milestone" style="--accent:${key==="luke"?"#1e6b6a":"#c46a3a"}">
+            <div class="row"><span>${ms.label}${badge}</span><span>${status}</span></div>
+            <div class="track"><div style="width:${pct}%"></div></div>
+          </div>`;
+        }).join("");
+        return `<div class="k" style="margin:8px 0">${name}</div>${items}`;
+      };
+      document.getElementById("milestones").innerHTML = block("Luke","luke") + block("Mike","mike");
     }
 
     function render(data) {
+      const L = person(data,"luke"), M = person(data,"mike");
       const days = data.days_left;
-      document.getElementById("days-left").textContent =
-        days === 0 ? "The challenge window has closed." :
-        days === 1 ? "1 day left, including today." :
-        `${days} days left, including today.`;
+      const updated = data.updated_at
+        ? new Date(data.updated_at).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+        : "";
+      document.getElementById("meta-line").innerHTML =
+        (days === 0 ? "The challenge window has closed." :
+         days === 1 ? "1 day left, including today." :
+         `${days} days left, including today.`) +
+        ` <span class="cadence">Updated hourly${updated ? " · " + updated + " Pacific" : ""}.</span>`;
 
-      const gapText = document.getElementById("gap-text");
       document.getElementById("gap-banner").hidden = false;
-      if (data.leader === "tie") {
-        gapText.textContent = "It's a tie.";
-      } else {
-        gapText.textContent = `${data.leader} leads by ${fmt.format(data.gap)} m`;
-      }
+      document.getElementById("gap-text").textContent =
+        data.leader === "tie" ? "It's a tie." : `${data.leader} leads by ${fmt.format(data.gap)} m`;
 
-      document.getElementById("total-luke").innerHTML = `${fmt.format(data.totals.luke)}<span>m</span>`;
-      document.getElementById("total-mike").innerHTML = `${fmt.format(data.totals.mike)}<span>m</span>`;
+      document.getElementById("total-luke").innerHTML = `${fmt.format(data.totals.luke)}<span>m official</span>`;
+      document.getElementById("total-mike").innerHTML = `${fmt.format(data.totals.mike)}<span>m official</span>`;
       document.getElementById("card-luke").classList.toggle("leader", data.leader === "Luke");
       document.getElementById("card-mike").classList.toggle("leader", data.leader === "Mike");
       document.getElementById("tag-luke").textContent = data.leader === "Luke" ? "In the lead" : "\u00a0";
       document.getElementById("tag-mike").textContent = data.leader === "Mike" ? "In the lead" : "\u00a0";
+      const restLine = (p) => p.has_workouts || p.total_work
+        ? `${fmt.format(p.total_with_rest)} m including ${fmt.format(p.rest_meters||0)} m of rest`
+        : "No workouts yet";
+      document.getElementById("rest-luke").textContent = restLine(L);
+      document.getElementById("rest-mike").textContent = restLine(M);
 
       const dayBlock = (block) => `
         <div class="note" style="margin-top:0;margin-bottom:8px">${fmtDate(block.date)}</div>
-        ${metersRow("Luke", "luke", block.luke)}
-        ${metersRow("Mike", "mike", block.mike)}
-      `;
+        ${whoRow("Luke","luke", block.luke)}
+        ${whoRow("Mike","mike", block.mike)}`;
       document.getElementById("today").innerHTML = dayBlock(data.today);
       document.getElementById("yesterday").innerHTML = dayBlock(data.yesterday);
 
-      const lw = (person, key) => {
-        const w = data.last_workouts && data.last_workouts[key];
-        if (!w) return `<div class="mini"><div class="k">${person}</div><div class="v">No workout yet</div></div>`;
-        return `<div class="mini"><div class="k">${person}</div>
-          <div class="v">${fmt.format(w.meters)} m · ${w.type}</div>
-          <div class="d">${fmtWhen(w.date)}${w.duration ? " · " + w.duration : ""}</div></div>`;
-      };
-      document.getElementById("last-workouts").innerHTML = lw("Luke", "luke") + lw("Mike", "mike");
+      keyStats(data);
+      drawCumulative(data);
+      drawDaily(data);
+      drawGap(data);
+      paceCard("Luke","luke", L);
+      paceCard("Mike","mike", M);
+      consistCard("Luke","luke", L);
+      consistCard("Mike","mike", M);
+      weekCard("Luke","luke", L);
+      weekCard("Mike","mike", M);
+      weekdayChart(data);
+      heatmaps(data);
+      targetsCard("Luke","luke", L, data);
+      targetsCard("Mike","mike", M, data);
+      lastWorkouts(data);
+      milestones(data);
 
-      const p = data.projected || {};
-      document.getElementById("projected").innerHTML = `
-        <div class="mini"><div class="k">Luke</div><div class="v">${fmt.format(p.luke || 0)} m</div>
-          <div class="d">${fmt.format(p.luke_pace || 0)} m / day pace</div></div>
-        <div class="mini"><div class="k">Mike</div><div class="v">${fmt.format(p.mike || 0)} m</div>
-          <div class="d">${fmt.format(p.mike_pace || 0)} m / day pace</div></div>`;
-      const remain = p.days_remaining;
-      document.getElementById("proj-note").textContent =
-        `At each person’s average over the last ${ (p.pace_window_days || []).length || 3 } days, carried through December 24 (${remain} day${remain === 1 ? "" : "s"} after today).`;
-
-      drawChart(data.by_day || [], p);
-
-      const updated = data.updated_at
-        ? new Date(data.updated_at).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
-        : "";
       document.getElementById("footer").textContent =
-        updated ? `Updated ${updated} Pacific time. Meters and workout types only.` : "Meters and workout types only.";
+        "Official score is work meters only. Rest distance from interval workouts is shown separately. Meters, dates, times of day, workout types, durations, and pace — nothing else.";
     }
 
     fetch("data.json", { cache: "no-store" })
-      .then((r) => {
-        if (!r.ok) throw new Error("Could not load standings.");
-        return r.json();
-      })
+      .then((r) => { if (!r.ok) throw new Error("Could not load standings."); return r.json(); })
       .then(render)
       .catch((err) => {
         const el = document.getElementById("error");
