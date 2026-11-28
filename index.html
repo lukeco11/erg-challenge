@@ -171,6 +171,24 @@
       background: rgba(196, 162, 101, 0.22); color: #7a5b20;
     }
     .badge.on { background: rgba(31, 74, 56, 0.16); color: var(--pine); }
+    .planner-select {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .planner-select label { font-weight: 600; }
+    .planner-select select {
+      font: inherit; font-variant-numeric: tabular-nums;
+      min-height: 44px; min-width: 96px; padding: 8px 12px;
+      border-radius: 10px; border: 1px solid var(--line);
+      background: #fffcf7; color: inherit;
+      max-width: 100%;
+    }
+    .planner-compare { color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; }
+    @media (max-width: 680px) {
+      .planner-select { flex-direction: column; align-items: stretch; }
+      .planner-select select { width: 100%; }
+    }
     footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 10px; }
     .err { color: #8a2d16; background: #fde8df; border-radius: 12px; padding: 12px 14px; }
     @media (max-width: 860px) {
@@ -295,6 +313,12 @@
         <p class="note" style="margin-top:0">Concept2 holiday marks sit at 100,000 m and 200,000 m, measured on the challenge score (work + rest meters).</p>
         <div id="milestones"></div>
       </article>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2>200k goal planner</h2>
+      <p class="note" style="margin-top:0">Meters left to 200,000 on the challenge score (work + rest meters), and the pace needed on rowing days through December 24. Rest days come out of the days left, including today. Nothing here is stored — changing the dropdown only updates these numbers on your screen.</p>
+      <div class="split" style="margin-bottom:0" id="goal-planner"></div>
     </section>
 
     <footer id="footer"></footer>
@@ -691,6 +715,89 @@
       document.getElementById("last-workouts").innerHTML = card("Luke","luke") + card("Mike","mike");
     }
 
+    function ceilDiv(n, d) {
+      if (d <= 0) return n;
+      return Math.floor((Number(n) + Number(d) - 1) / Number(d));
+    }
+
+    function updatePlannerRow(sel) {
+      const key = sel.getAttribute("data-planner");
+      const remaining = Number(sel.getAttribute("data-remaining"));
+      const left = Number(sel.getAttribute("data-left"));
+      const avg = Number(sel.getAttribute("data-avg"));
+      const rest = Math.max(0, Math.min(10, parseInt(sel.value, 10) || 0));
+      const rowing = Math.max(1, left - rest);
+      const perDay = ceilDiv(remaining, rowing);
+      const rowingEl = document.querySelector(`[data-role="rowing-${key}"]`);
+      const paceEl = document.querySelector(`[data-role="pace-${key}"]`);
+      const compareEl = document.querySelector(`[data-role="compare-${key}"]`);
+      if (rowingEl) rowingEl.textContent = String(rowing);
+      if (paceEl) paceEl.textContent = meters(perDay);
+      if (!compareEl) return;
+      if (!avg) {
+        compareEl.textContent = "No daily average yet to compare against.";
+        return;
+      }
+      const diff = perDay - avg;
+      const avgLabel = `${fmt1.format(avg)} m average per day`;
+      if (Math.abs(diff) < 0.5) {
+        compareEl.textContent = `That's in line with the current ${avgLabel}.`;
+      } else if (diff > 0) {
+        compareEl.textContent = `That's ${meters(diff)} more than the current ${avgLabel}.`;
+      } else {
+        compareEl.textContent = `That's ${meters(Math.abs(diff))} less than the current ${avgLabel}.`;
+      }
+    }
+
+    function goalPlanner(data) {
+      const TARGET = 200000;
+      const host = document.getElementById("goal-planner");
+      if (!host) return;
+      const card = (name, key) => {
+        const p = person(data, key);
+        const score = (p.score != null ? p.score : (data.totals && data.totals[key])) || 0;
+        const left = (p.days_left != null ? p.days_left : data.days_left) || 0;
+        const remaining = Math.max(0, TARGET - score);
+        const reached = score >= TARGET;
+        const avg = p.avg_per_day || 0;
+        const options = Array.from({length: 11}, (_, i) =>
+          `<option value="${i}"${i === 0 ? " selected" : ""}>${i}</option>`
+        ).join("");
+        if (reached) {
+          return `<article class="card ${key}" style="margin:0">
+            <h2>${name}</h2>
+            <p class="note" style="margin-top:0">${name} has already reached 200,000 m.</p>
+            <div class="kv"><span>Challenge score</span><span>${meters(score)}</span></div>
+          </article>`;
+        }
+        let body;
+        if (left <= 0) {
+          body = `<p class="note" style="margin-top:0">The challenge window has closed, with ${meters(remaining)} still to go.</p>`;
+        } else {
+          body = `
+            <div class="kv"><span>Remaining to 200,000 m</span><span>${meters(remaining)}</span></div>
+            <div class="kv"><span>Days left (incl. today)</span><span>${left}</span></div>
+            <div class="planner-select">
+              <label for="rest-${key}">Rest days</label>
+              <select id="rest-${key}" data-planner="${key}" data-remaining="${remaining}" data-left="${left}" data-avg="${avg}" aria-label="${name} rest days">${options}</select>
+            </div>
+            <div class="kv"><span>Rowing days</span><span data-role="rowing-${key}"></span></div>
+            <div class="kv"><span>Meters per rowing day</span><span data-role="pace-${key}"></span></div>
+            <p class="planner-compare" data-role="compare-${key}"></p>`;
+        }
+        return `<article class="card ${key}" style="margin:0">
+          <h2>${name}</h2>
+          <div class="kv"><span>Challenge score</span><span>${meters(score)}</span></div>
+          ${body}
+        </article>`;
+      };
+      host.innerHTML = card("Luke", "luke") + card("Mike", "mike");
+      host.querySelectorAll("select[data-planner]").forEach((sel) => {
+        sel.addEventListener("change", () => updatePlannerRow(sel));
+        updatePlannerRow(sel);
+      });
+    }
+
     function milestones(data) {
       const block = (name, key) => {
         const p = person(data, key);
@@ -759,6 +866,7 @@
       targetsCard("Mike","mike", M, data);
       lastWorkouts(data);
       milestones(data);
+      goalPlanner(data);
 
       document.getElementById("footer").textContent =
         "Challenge score is work plus rest meters, matching the Concept2 logbook. Work meters (excl. rest) are shown as a secondary stat. Pace, stroke rate, and duration stay work-only. Meters, dates, times of day, workout types, durations, and pace — nothing else.";
