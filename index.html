@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Holiday Erg Challenge · Luke &amp; Mike</title>
-  <meta name="description" content="Luke and Mike’s 2026 Holiday Erg Challenge analytics: official work meters, rest-inclusive totals, pace, streaks, and a projected finish on December 24.">
+  <meta name="description" content="Luke and Mike’s 2026 Holiday Erg Challenge analytics: challenge score (work + rest meters, matches Concept2 logbook), pace, streaks, and a projected finish on December 24.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,14 +187,14 @@
     <header>
       <div class="eyebrow">Holiday Erg Challenge · 2026</div>
       <h1>Luke &amp; Mike</h1>
-      <p class="sub">Combined RowErg and SkiErg work meters, November 26 through December 24. Rest meters are shown separately and are not part of the official score.</p>
+      <p class="sub">Challenge score (work + rest meters, matches Concept2 logbook). Combined RowErg and SkiErg, November 26 through December 24.</p>
       <div class="meta-line" id="meta-line"></div>
     </header>
 
     <div id="error" hidden class="err"></div>
 
     <div class="gap-banner" id="gap-banner" hidden>
-      <div class="label">Official standings</div>
+      <div class="label">Challenge score</div>
       <div class="value" id="gap-text"></div>
     </div>
 
@@ -275,7 +275,7 @@
       </article>
       <article class="card">
         <h2>Time of day</h2>
-        <p class="note" style="margin-top:0">Work meters by weekday and time of day (Pacific).</p>
+        <p class="note" style="margin-top:0">Challenge score (work + rest meters) by weekday and time of day (Pacific).</p>
         <div id="heatmaps"></div>
       </article>
     </section>
@@ -292,7 +292,7 @@
       </article>
       <article class="card">
         <h2>Holiday milestones</h2>
-        <p class="note" style="margin-top:0">Concept2 holiday marks sit at 100,000 m and 200,000 m. Official work meters only.</p>
+        <p class="note" style="margin-top:0">Concept2 holiday marks sit at 100,000 m and 200,000 m, measured on the challenge score (work + rest meters).</p>
         <div id="milestones"></div>
       </article>
     </section>
@@ -345,12 +345,13 @@
           <div class="kv"><span class="who luke">Luke</span><span>${a}</span></div>
           <div class="kv"><span class="who mike">Mike</span><span>${b}</span></div>
         </article>`;
-      const avg = (p) => p.has_workouts || p.total_work ? `${fmt1.format(p.avg_per_day || 0)} m` : "—";
-      const proj = (p) => p.has_workouts || p.total_work ? meters(p.projected_finish) : "—";
-      const rest = (p) => p.has_workouts || (p.rest_meters||0) ? meters(p.total_with_rest) : "—";
+      const hasScore = (p) => p.has_workouts || (p.score || p.total_work);
+      const avg = (p) => hasScore(p) ? `${fmt1.format(p.avg_per_day || 0)} m` : "—";
+      const proj = (p) => hasScore(p) ? meters(p.projected_finish) : "—";
+      const workOnly = (p) => hasScore(p) || (p.total_work||0) ? meters(p.total_work) : "—";
       const active = (p) => `${p.days_active || 0} of ${p.days_elapsed || data.days_elapsed || 0}`;
       document.getElementById("key-stats").innerHTML =
-        cell2("Including rest meters", rest(L), rest(M)) +
+        cell2("Work meters (excl. rest)", workOnly(L), workOnly(M)) +
         cell2("Average per day elapsed", avg(L), avg(M)) +
         cell2("Projected Dec 24 finish", proj(L), proj(M)) +
         cell2("Days active", active(L), active(M));
@@ -424,7 +425,7 @@
         ...actual.map(d => Math.max(d.luke_cum, d.mike_cum)),
         ...future.map(d => Math.max(d.luke || 0, d.mike || 0)));
       drawLineChart(document.getElementById("chart-cum"), series, {
-        label: "Cumulative official meters with projection to December 24",
+        label: "Cumulative challenge score with projection to December 24",
         maxOf: [maxV],
         lines: [
           { color: "#1e6b6a", pts: lukeAct },
@@ -531,7 +532,7 @@
         }
       });
       host.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily official meters from ${fmtDate(data.challenge_start)} to ${fmtDate(data.challenge_end)}">${grid}${bars}${axis}</svg>
-      <p class="note">Official work meters each day, ${fmtDate(data.challenge_start)} through ${fmtDate(data.challenge_end)}. Upcoming days are faded.</p>`;
+      <p class="note">Challenge score (work + rest meters) each day, ${fmtDate(data.challenge_start)} through ${fmtDate(data.challenge_end)}. Upcoming days are faded.</p>`;
     }
 
     function drawGap(data) {
@@ -557,7 +558,7 @@
         <h2>${name}: time &amp; pace</h2>
         ${has ? "" : empty()}
         <div class="kv"><span>Time on the erg</span><span>${has ? p.total_work_duration : "—"}</span></div>
-        <div class="kv"><span>Including rest</span><span>${has ? p.total_with_rest_duration : "—"}</span></div>
+        <div class="kv"><span>Time including rest</span><span>${has ? p.total_with_rest_duration : "—"}</span></div>
         ${paceLine("rower")}
         ${paceLine("skierg")}
         <div class="kv"><span>Average stroke rate</span><span>${p.avg_stroke_rate != null ? p.avg_stroke_rate + " spm" : "—"}</span></div>
@@ -666,7 +667,7 @@
       const t = p.required_to_win || {};
       const overtake = p.meters_to_overtake || 0;
       let nowLine, dailyLine;
-      if (!overtake) nowLine = "Already ahead on the official scoreboard.";
+      if (!overtake) nowLine = "Already ahead on the challenge scoreboard.";
       else nowLine = `${meters(overtake)} would take the lead today.`;
       if (t.already_on_track) dailyLine = `On track to finish ahead if ${t.opponent} holds a ${meters(t.opponent_projected)} pace to December 24. No extra daily target.`;
       else if (t.per_day == null) dailyLine = "The challenge window has closed.";
@@ -682,9 +683,10 @@
         const w = data.last_workouts && data.last_workouts[key];
         if (!w) return `<div class="stat"><div class="k">${name}</div>${empty()}</div>`;
         const rest = w.rest_meters ? ` · ${fmt.format(w.rest_meters)} m rest` : "";
+        const work = (w.work_meters != null && w.rest_meters) ? ` · ${fmt.format(w.work_meters)} m work` : "";
         return `<div class="stat"><div class="k">${name}</div>
           <div class="v">${fmt.format(w.meters)} m · ${w.type}</div>
-          <div class="d">${fmtWhen(w.date)}${w.duration ? " · " + w.duration : ""}${rest}</div></div>`;
+          <div class="d">${fmtWhen(w.date)}${w.duration ? " · " + w.duration : ""}${work}${rest}</div></div>`;
       };
       document.getElementById("last-workouts").innerHTML = card("Luke","luke") + card("Mike","mike");
     }
@@ -722,14 +724,14 @@
       document.getElementById("gap-text").textContent =
         data.leader === "tie" ? "It's a tie." : `${data.leader} leads by ${fmt.format(data.gap)} m`;
 
-      document.getElementById("total-luke").innerHTML = `${fmt.format(data.totals.luke)}<span>m official</span>`;
-      document.getElementById("total-mike").innerHTML = `${fmt.format(data.totals.mike)}<span>m official</span>`;
+      document.getElementById("total-luke").innerHTML = `${fmt.format(data.totals.luke)}<span>m challenge score</span>`;
+      document.getElementById("total-mike").innerHTML = `${fmt.format(data.totals.mike)}<span>m challenge score</span>`;
       document.getElementById("card-luke").classList.toggle("leader", data.leader === "Luke");
       document.getElementById("card-mike").classList.toggle("leader", data.leader === "Mike");
       document.getElementById("tag-luke").textContent = data.leader === "Luke" ? "In the lead" : "\u00a0";
       document.getElementById("tag-mike").textContent = data.leader === "Mike" ? "In the lead" : "\u00a0";
-      const restLine = (p) => p.has_workouts || p.total_work
-        ? `${fmt.format(p.total_with_rest)} m including ${fmt.format(p.rest_meters||0)} m of rest`
+      const restLine = (p) => p.has_workouts || p.total_work || p.score
+        ? `Work meters (excl. rest): ${fmt.format(p.total_work || 0)} m`
         : "No workouts yet";
       document.getElementById("rest-luke").textContent = restLine(L);
       document.getElementById("rest-mike").textContent = restLine(M);
@@ -759,7 +761,7 @@
       milestones(data);
 
       document.getElementById("footer").textContent =
-        "Official score is work meters only. Rest distance from interval workouts is shown separately. Meters, dates, times of day, workout types, durations, and pace — nothing else.";
+        "Challenge score is work plus rest meters, matching the Concept2 logbook. Work meters (excl. rest) are shown as a secondary stat. Pace, stroke rate, and duration stay work-only. Meters, dates, times of day, workout types, durations, and pace — nothing else.";
     }
 
     fetch("data.json", { cache: "no-store" })
