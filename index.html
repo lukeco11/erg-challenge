@@ -185,6 +185,11 @@
       max-width: 100%;
     }
     .planner-compare { color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; }
+    .legend .dot { border-top: 3px dotted; height: 0; background: none; width: 18px; display: inline-block; }
+    .legend .dot.l { border-color: var(--luke); }
+    .legend .dot.m { border-color: var(--mike); }
+    .delta-ahead { color: var(--pine); font-weight: 700; }
+    .delta-behind { color: #8a4b2d; font-weight: 700; }
     @media (max-width: 680px) {
       .planner-select { flex-direction: column; align-items: stretch; }
       .planner-select select { width: 100%; }
@@ -245,10 +250,24 @@
     </section>
 
     <section class="card" style="margin-bottom:16px">
+      <h2>Versus last year</h2>
+      <p class="note" style="margin-top:0" id="last-year-note">Compared with each person’s official 2025 Holiday Challenge score, on the same day of the challenge.</p>
+      <div class="split" style="margin-bottom:0" id="last-year"></div>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2>Calories burned</h2>
+      <p class="note" style="margin-top:0" id="calories-note">From Concept2’s calories_total on each workout.</p>
+      <div class="split" style="margin-bottom:0" id="calories"></div>
+    </section>
+
+    <section class="card" style="margin-bottom:16px">
       <h2>Cumulative race</h2>
       <div class="legend">
         <span><i class="l"></i>Luke</span>
         <span><i class="m"></i>Mike</span>
+        <span><i class="dot l"></i>Luke 2025</span>
+        <span><i class="dot m"></i>Mike 2025</span>
         <span><i class="dash l"></i>Projected</span>
         <span><i class="dash m"></i>Projected</span>
       </div>
@@ -316,8 +335,8 @@
     </section>
 
     <section class="card" style="margin-bottom:16px">
-      <h2>200k goal planner</h2>
-      <p class="note" style="margin-top:0">Meters left to 200,000 on the challenge score (work + rest meters), and the pace needed on rowing days through December 24. Rest days come out of the days left, including today. Nothing here is stored — changing the dropdown only updates these numbers on your screen.</p>
+      <h2>Goal planner</h2>
+      <p class="note" style="margin-top:0">Pick a goal — 200,000 m, 300,000 m, or beating last year’s official total — then choose rest days from 0 to 10. That shows rowing days left (including today) through December 24 and the meters needed on those days, on the challenge score (work + rest meters). Nothing here is stored; the dropdowns only update the numbers on your screen.</p>
       <div class="split" style="margin-bottom:0" id="goal-planner"></div>
     </section>
 
@@ -412,8 +431,8 @@
       let lines = opts.lines.map(line => {
         const pts = line.pts;
         if (!pts.length) return "";
-        const dash = line.dash ? `stroke-dasharray="7 6"` : "";
-        const width = line.dash ? 2.2 : 3;
+        const dash = line.dot ? `stroke-dasharray="2 5"` : (line.dash ? `stroke-dasharray="7 6"` : "");
+        const width = (line.dash || line.dot) ? 2.2 : 3;
         return `<path d="${path(pts)}" fill="none" stroke="${line.color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" ${dash}/>`;
       }).join("");
       let zero = "";
@@ -427,6 +446,7 @@
     function drawCumulative(data) {
       const actual = data.by_day || [];
       const future = data.projected_series || [];
+      const lastYear = (data.last_year && data.last_year.series) || [];
       const allDates = actual.map(d => d.date).concat(future.map(d => d.date));
       const series = allDates.map((date, i) => ({ date, i }));
       const index = Object.fromEntries(series.map((d,i) => [d.date, i]));
@@ -445,15 +465,25 @@
           mikeProj.push({ i: index[d.date], v: d.mike });
         }
       });
+      const lukeLy = [];
+      const mikeLy = [];
+      lastYear.forEach(d => {
+        if (index[d.date] != null && d.luke_cum != null) lukeLy.push({ i: index[d.date], v: d.luke_cum });
+        if (index[d.date] != null && d.mike_cum != null) mikeLy.push({ i: index[d.date], v: d.mike_cum });
+      });
       const maxV = Math.max(1,
         ...actual.map(d => Math.max(d.luke_cum, d.mike_cum)),
-        ...future.map(d => Math.max(d.luke || 0, d.mike || 0)));
+        ...future.map(d => Math.max(d.luke || 0, d.mike || 0)),
+        ...lukeLy.map(p => p.v),
+        ...mikeLy.map(p => p.v));
       drawLineChart(document.getElementById("chart-cum"), series, {
-        label: "Cumulative challenge score with projection to December 24",
+        label: "Cumulative challenge score with last year and projection to December 24",
         maxOf: [maxV],
         lines: [
           { color: "#1e6b6a", pts: lukeAct },
           { color: "#c46a3a", pts: mikeAct },
+          { color: "#1e6b6a", pts: lukeLy, dot: true },
+          { color: "#c46a3a", pts: mikeLy, dot: true },
           { color: "#1e6b6a", pts: lukeProj, dash: true },
           { color: "#c46a3a", pts: mikeProj, dash: true }
         ]
@@ -461,8 +491,9 @@
       const p = data.projected || {};
       const elapsed = data.days_elapsed || 0;
       const total = data.days_total || 29;
+      const lyDays = (data.last_year && data.last_year.days_total) || 28;
       document.getElementById("proj-note").textContent =
-        `Dashed lines carry each person’s average over the ${elapsed} day${elapsed===1?"":"s"} elapsed so far (${fmt1.format(p.luke_pace||0)} m and ${fmt1.format(p.mike_pace||0)} m per day) through all ${total} days, to December 24.`;
+        `Dotted lines are last year’s official cumulative score, aligned by day of the challenge (2025 had ${lyDays} days; 2026 has ${total}). Dashed lines carry each person’s average over the ${elapsed} day${elapsed===1?"":"s"} elapsed so far (${fmt1.format(p.luke_pace||0)} m and ${fmt1.format(p.mike_pace||0)} m per day) through December 24.`;
     }
 
     function isoDates(start, end) {
@@ -708,9 +739,10 @@
         if (!w) return `<div class="stat"><div class="k">${name}</div>${empty()}</div>`;
         const rest = w.rest_meters ? ` · ${fmt.format(w.rest_meters)} m rest` : "";
         const work = (w.work_meters != null && w.rest_meters) ? ` · ${fmt.format(w.work_meters)} m work` : "";
+        const cals = (w.calories != null) ? ` · ${fmt.format(w.calories)} cal` : "";
         return `<div class="stat"><div class="k">${name}</div>
           <div class="v">${fmt.format(w.meters)} m · ${w.type}</div>
-          <div class="d">${fmtWhen(w.date)}${w.duration ? " · " + w.duration : ""}${work}${rest}</div></div>`;
+          <div class="d">${fmtWhen(w.date)}${w.duration ? " · " + w.duration : ""}${work}${rest}${cals}</div></div>`;
       };
       document.getElementById("last-workouts").innerHTML = card("Luke","luke") + card("Mike","mike");
     }
@@ -720,17 +752,70 @@
       return Math.floor((Number(n) + Number(d) - 1) / Number(d));
     }
 
-    function updatePlannerRow(sel) {
-      const key = sel.getAttribute("data-planner");
-      const remaining = Number(sel.getAttribute("data-remaining"));
-      const left = Number(sel.getAttribute("data-left"));
-      const avg = Number(sel.getAttribute("data-avg"));
-      const rest = Math.max(0, Math.min(10, parseInt(sel.value, 10) || 0));
+    function goalMeters(data, key, goalId) {
+      if (goalId === "300k") return 300000;
+      if (goalId === "beat_last_year") {
+        const total = data.last_year && data.last_year.totals && data.last_year.totals[key];
+        return (total != null) ? (Number(total) + 1) : null;
+      }
+      return 200000;
+    }
+
+    function goalLabel(data, key, goalId, target) {
+      if (goalId === "300k") return "300,000 m";
+      if (goalId === "beat_last_year") {
+        return target != null ? `last year (${meters(target)})` : "last year";
+      }
+      return "200,000 m";
+    }
+
+    function updatePlannerRow(card) {
+      const key = card.getAttribute("data-planner");
+      const data = window.__ergData;
+      const goalSel = card.querySelector("select[data-role='goal']");
+      const restSel = card.querySelector("select[data-role='rest']");
+      const left = Number(card.getAttribute("data-left"));
+      const avg = Number(card.getAttribute("data-avg"));
+      const score = Number(card.getAttribute("data-score"));
+      const goalId = goalSel ? goalSel.value : "200k";
+      const target = goalMeters(data, key, goalId);
+      const remainingEl = card.querySelector("[data-role='remaining']");
+      const remainingLabel = card.querySelector("[data-role='remaining-label']");
+      const rowingEl = card.querySelector("[data-role='rowing']");
+      const paceEl = card.querySelector("[data-role='pace']");
+      const compareEl = card.querySelector("[data-role='compare']");
+      const statusEl = card.querySelector("[data-role='status']");
+      if (target == null) {
+        if (remainingEl) remainingEl.textContent = "—";
+        if (remainingLabel) remainingLabel.textContent = "Remaining";
+        if (rowingEl) rowingEl.textContent = "—";
+        if (paceEl) paceEl.textContent = "—";
+        if (compareEl) compareEl.textContent = "Last year’s total isn’t available yet.";
+        if (statusEl) statusEl.textContent = "";
+        return;
+      }
+      const remaining = Math.max(0, target - score);
+      const reached = score >= target;
+      const label = goalLabel(data, key, goalId, target);
+      if (remainingLabel) remainingLabel.textContent = `Remaining to ${label}`;
+      if (remainingEl) remainingEl.textContent = meters(remaining);
+      if (reached) {
+        if (rowingEl) rowingEl.textContent = "—";
+        if (paceEl) paceEl.textContent = "—";
+        if (compareEl) compareEl.textContent = "";
+        if (statusEl) statusEl.textContent = `Already reached ${label}.`;
+        return;
+      }
+      if (statusEl) statusEl.textContent = "";
+      if (left <= 0) {
+        if (rowingEl) rowingEl.textContent = "0";
+        if (paceEl) paceEl.textContent = "—";
+        if (compareEl) compareEl.textContent = `The challenge window has closed, with ${meters(remaining)} still to go.`;
+        return;
+      }
+      const rest = Math.max(0, Math.min(10, parseInt(restSel && restSel.value, 10) || 0));
       const rowing = Math.max(1, left - rest);
       const perDay = ceilDiv(remaining, rowing);
-      const rowingEl = document.querySelector(`[data-role="rowing-${key}"]`);
-      const paceEl = document.querySelector(`[data-role="pace-${key}"]`);
-      const compareEl = document.querySelector(`[data-role="compare-${key}"]`);
       if (rowingEl) rowingEl.textContent = String(rowing);
       if (paceEl) paceEl.textContent = meters(perDay);
       if (!compareEl) return;
@@ -750,52 +835,143 @@
     }
 
     function goalPlanner(data) {
-      const TARGET = 200000;
       const host = document.getElementById("goal-planner");
       if (!host) return;
+      const defaults = (data.planner_goals && data.planner_goals.defaults) || {};
       const card = (name, key) => {
         const p = person(data, key);
         const score = (p.score != null ? p.score : (data.totals && data.totals[key])) || 0;
         const left = (p.days_left != null ? p.days_left : data.days_left) || 0;
-        const remaining = Math.max(0, TARGET - score);
-        const reached = score >= TARGET;
         const avg = p.avg_per_day || 0;
-        const options = Array.from({length: 11}, (_, i) =>
+        const defaultGoal = defaults[key] || "200k";
+        const hasLastYear = !!(data.last_year && data.last_year.totals && data.last_year.totals[key] != null);
+        const beatTarget = hasLastYear ? (Number(data.last_year.totals[key]) + 1) : null;
+        const restOpts = Array.from({length: 11}, (_, i) =>
           `<option value="${i}"${i === 0 ? " selected" : ""}>${i}</option>`
         ).join("");
-        if (reached) {
-          return `<article class="card ${key}" style="margin:0">
-            <h2>${name}</h2>
-            <p class="note" style="margin-top:0">${name} has already reached 200,000 m.</p>
-            <div class="kv"><span>Challenge score</span><span>${meters(score)}</span></div>
-          </article>`;
-        }
-        let body;
-        if (left <= 0) {
-          body = `<p class="note" style="margin-top:0">The challenge window has closed, with ${meters(remaining)} still to go.</p>`;
-        } else {
-          body = `
-            <div class="kv"><span>Remaining to 200,000 m</span><span>${meters(remaining)}</span></div>
-            <div class="kv"><span>Days left (incl. today)</span><span>${left}</span></div>
-            <div class="planner-select">
-              <label for="rest-${key}">Rest days</label>
-              <select id="rest-${key}" data-planner="${key}" data-remaining="${remaining}" data-left="${left}" data-avg="${avg}" aria-label="${name} rest days">${options}</select>
-            </div>
-            <div class="kv"><span>Rowing days</span><span data-role="rowing-${key}"></span></div>
-            <div class="kv"><span>Meters per rowing day</span><span data-role="pace-${key}"></span></div>
-            <p class="planner-compare" data-role="compare-${key}"></p>`;
-        }
-        return `<article class="card ${key}" style="margin:0">
+        const goalOpts = [
+          `<option value="200k"${defaultGoal === "200k" ? " selected" : ""}>200,000 m</option>`,
+          `<option value="300k"${defaultGoal === "300k" ? " selected" : ""}>300,000 m</option>`,
+          `<option value="beat_last_year"${defaultGoal === "beat_last_year" ? " selected" : ""}${hasLastYear ? "" : " disabled"}>Beat last year${beatTarget ? " (" + fmt.format(beatTarget) + " m)" : ""}</option>`
+        ].join("");
+        return `<article class="card ${key}" style="margin:0" data-planner="${key}" data-left="${left}" data-avg="${avg}" data-score="${score}">
           <h2>${name}</h2>
           <div class="kv"><span>Challenge score</span><span>${meters(score)}</span></div>
-          ${body}
+          <div class="planner-select">
+            <label for="goal-${key}">Goal</label>
+            <select id="goal-${key}" data-role="goal" aria-label="${name} goal">${goalOpts}</select>
+          </div>
+          <div class="kv"><span data-role="remaining-label">Remaining</span><span data-role="remaining"></span></div>
+          <div class="kv"><span>Days left (incl. today)</span><span>${left}</span></div>
+          <div class="planner-select">
+            <label for="rest-${key}">Rest days</label>
+            <select id="rest-${key}" data-role="rest" aria-label="${name} rest days">${restOpts}</select>
+          </div>
+          <div class="kv"><span>Rowing days</span><span data-role="rowing"></span></div>
+          <div class="kv"><span>Meters per rowing day</span><span data-role="pace"></span></div>
+          <p class="note" data-role="status" style="margin-top:8px"></p>
+          <p class="planner-compare" data-role="compare"></p>
         </article>`;
       };
       host.innerHTML = card("Luke", "luke") + card("Mike", "mike");
-      host.querySelectorAll("select[data-planner]").forEach((sel) => {
-        sel.addEventListener("change", () => updatePlannerRow(sel));
-        updatePlannerRow(sel);
+      host.querySelectorAll("[data-planner]").forEach((cardEl) => {
+        cardEl.querySelectorAll("select").forEach((sel) => {
+          sel.addEventListener("change", () => updatePlannerRow(cardEl));
+        });
+        updatePlannerRow(cardEl);
       });
+    }
+
+    function signedMeters(n) {
+      const v = Math.round(n || 0);
+      const abs = meters(Math.abs(v));
+      if (v > 0) return `+${abs}`;
+      if (v < 0) return `−${abs}`;
+      return abs;
+    }
+
+    function lastYearSection(data) {
+      const host = document.getElementById("last-year");
+      const note = document.getElementById("last-year-note");
+      const ly = data.last_year;
+      if (!host) return;
+      if (note && ly && ly.alignment_note) note.textContent = ly.alignment_note;
+      if (!ly) {
+        host.innerHTML = empty("Last year’s totals aren’t loaded yet.");
+        return;
+      }
+      const card = (name, key) => {
+        const through = (ly.through_same_day || {});
+        const lastSame = through[key];
+        const thisYear = (data.totals && data.totals[key]) || 0;
+        const delta = (ly.delta_vs_last_year || {})[key];
+        const ahead = (ly.ahead || {})[key];
+        const tied = (ly.tied || {})[key];
+        const total = (ly.totals || {})[key];
+        const pace = (ly.pace_to_beat || {})[key] || {};
+        const proj = (ly.projected_vs_last_year || {})[key] || {};
+        let vsLine = "Last year’s figure for this day isn’t available.";
+        if (lastSame != null && delta != null) {
+          if (tied) vsLine = `Even with last year at this point (${meters(lastSame)}).`;
+          else if (ahead) vsLine = `<span class="delta-ahead">${signedMeters(delta)} ahead</span> of last year at this point (${meters(lastSame)}).`;
+          else vsLine = `<span class="delta-behind">${signedMeters(Math.abs(delta))} behind</span> last year at this point (${meters(lastSame)}).`;
+        }
+        let paceLine = "—";
+        if (pace.already_beaten) paceLine = `Already past last year’s ${meters(total)}.`;
+        else if (pace.per_day != null) paceLine = `${meters(pace.per_day)} per day to beat last year`;
+        let projLine = "—";
+        if (proj.projected != null && total != null) {
+          projLine = proj.on_pace_to_beat
+            ? `Projected finish ${meters(proj.projected)}, ${meters(proj.delta)} past last year`
+            : `Projected finish ${meters(proj.projected)}, ${meters(Math.abs(proj.delta))} short of last year`;
+        }
+        const dayLine = through.last_year_date
+          ? `Day ${through.day || data.days_elapsed}: this year ${fmtDate(through.this_year_date)} vs last year ${fmtDate(through.last_year_date)}`
+          : "";
+        return `<article class="card ${key}" style="margin:0">
+          <h2>${name}</h2>
+          <div class="kv"><span>This year</span><span>${meters(thisYear)}</span></div>
+          <div class="kv"><span>Last year at this point</span><span>${lastSame != null ? meters(lastSame) : "—"}</span></div>
+          <div class="kv"><span>Last year’s official total</span><span>${total != null ? meters(total) : "—"}</span></div>
+          <p class="note" style="margin:8px 0 0">${vsLine}</p>
+          <div class="kv"><span>Pace to beat last year</span><span>${paceLine}</span></div>
+          <p class="note">${projLine}</p>
+          <p class="note">${dayLine}</p>
+        </article>`;
+      };
+      host.innerHTML = card("Luke", "luke") + card("Mike", "mike");
+    }
+
+    function caloriesSection(data) {
+      const host = document.getElementById("calories");
+      const note = document.getElementById("calories-note");
+      if (!host) return;
+      const cal = data.calories || {};
+      if (note && cal.note) note.textContent = cal.note;
+      const card = (name, key) => {
+        const p = person(data, key);
+        const block = cal[key] || {};
+        const total = block.total != null ? block.total : (p.calories_total || 0);
+        const today = block.today != null ? block.today : (p.calories_today || 0);
+        const elapsed = p.days_elapsed || data.days_elapsed || 0;
+        const avg = elapsed > 0 ? Math.round((total / elapsed) * 10) / 10 : 0;
+        const days = (data.by_day || []).filter(d => (key === "luke" ? d.luke_calories : d.mike_calories) > 0);
+        const dayLines = days.map(d => {
+          const n = key === "luke" ? d.luke_calories : d.mike_calories;
+          return `<div class="kv"><span>${fmtDate(d.date)}</span><span>${fmt.format(n)} cal</span></div>`;
+        }).join("") || `<p class="empty">No calorie totals yet</p>`;
+        const incomplete = block.complete === false ? `<p class="note">Some workouts didn’t include calories_total.</p>` : "";
+        return `<article class="card ${key}" style="margin:0">
+          <h2>${name}</h2>
+          <div class="kv"><span>Total</span><span>${fmt.format(total)} cal</span></div>
+          <div class="kv"><span>Today</span><span>${fmt.format(today)} cal</span></div>
+          <div class="kv"><span>Average per day elapsed</span><span>${fmt1.format(avg)} cal</span></div>
+          <div class="k" style="margin:12px 0 4px">By day</div>
+          ${dayLines}
+          ${incomplete}
+        </article>`;
+      };
+      host.innerHTML = card("Luke", "luke") + card("Mike", "mike");
     }
 
     function milestones(data) {
@@ -816,6 +992,7 @@
     }
 
     function render(data) {
+      window.__ergData = data;
       const L = person(data,"luke"), M = person(data,"mike");
       const days = data.days_left;
       const updated = data.updated_at
@@ -864,12 +1041,14 @@
       heatmaps(data);
       targetsCard("Luke","luke", L, data);
       targetsCard("Mike","mike", M, data);
+      lastYearSection(data);
+      caloriesSection(data);
       lastWorkouts(data);
       milestones(data);
       goalPlanner(data);
 
       document.getElementById("footer").textContent =
-        "Challenge score is work plus rest meters, matching the Concept2 logbook. Work meters (excl. rest) are shown as a secondary stat. Pace, stroke rate, and duration stay work-only. Meters, dates, times of day, workout types, durations, and pace — nothing else.";
+        "Challenge score is work plus rest meters, matching the Concept2 logbook. Work meters (excl. rest) are shown as a secondary stat. Pace, stroke rate, and duration stay work-only. Calories are Concept2 calories_total per workout (no separate rest-calorie field). Last year is the official 2025 Holiday Challenge window, compared by day of the challenge. Meters, dates, times of day, workout types, durations, pace, and calories — nothing else.";
     }
 
     fetch("data.json", { cache: "no-store" })
