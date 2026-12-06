@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T15:09:26-08:00",
+  "updated_at": "2026-12-05T16:05:28-08:00",
   "update_cadence": "hourly",
   "timezone": "America/Los_Angeles",
   "challenge_start": "2026-11-26",
@@ -8,20 +8,20 @@
   "days_elapsed": 10,
   "days_total": 29,
   "leader": "Luke",
-  "gap": 28050,
+  "gap": 25217,
   "totals": {
     "luke": 98041,
-    "mike": 69991
+    "mike": 72824
   },
   "totals_work": {
     "luke": 94726,
-    "mike": 69991
+    "mike": 72824
   },
   "score_includes_rest": true,
   "today": {
     "date": "2026-12-05",
     "luke": 0,
-    "mike": 3364
+    "mike": 6197
   },
   "yesterday": {
     "date": "2026-12-04",
@@ -40,30 +40,30 @@
       "calories": 57
     },
     "mike": {
-      "meters": 3364,
-      "work_meters": 3364,
+      "meters": 2833,
+      "work_meters": 2833,
       "rest_meters": 0,
       "type": "RowErg",
-      "date": "2026-12-05 15:03:00",
-      "duration": "30:13.9",
-      "duration_seconds": 1813.9,
-      "calories": 209
+      "date": "2026-12-05 15:22:00",
+      "duration": "12:50.9",
+      "duration_seconds": 770.9,
+      "calories": 171
     }
   },
   "projected": {
     "luke": 284319,
-    "mike": 202974,
+    "mike": 211190,
     "luke_pace": 9804.1,
-    "mike_pace": 6999.1,
+    "mike_pace": 7282.4,
     "method": "elapsed_average",
     "days_elapsed": 10,
     "days_total": 29
   },
   "projected_recent": {
     "luke": 256653,
-    "mike": 154636,
+    "mike": 175405,
     "luke_pace": 8348,
-    "mike_pace": 4455,
+    "mike_pace": 5399,
     "pace_window_days": [
       "2026-12-03",
       "2026-12-04",
@@ -183,111 +183,111 @@
     {
       "date": "2026-12-05",
       "luke": 0,
-      "mike": 3364,
+      "mike": 6197,
       "luke_rest": 0,
       "mike_rest": 0,
       "luke_calories": 0,
-      "mike_calories": 209,
+      "mike_calories": 380,
       "luke_cum": 98041,
-      "mike_cum": 69991,
-      "gap": 28050
+      "mike_cum": 72824,
+      "gap": 25217
     }
   ],
   "projected_series": [
     {
       "date": "2026-12-06",
       "luke": 107845,
-      "mike": 76990
+      "mike": 80106
     },
     {
       "date": "2026-12-07",
       "luke": 117649,
-      "mike": 83989
+      "mike": 87389
     },
     {
       "date": "2026-12-08",
       "luke": 127453,
-      "mike": 90988
+      "mike": 94671
     },
     {
       "date": "2026-12-09",
       "luke": 137257,
-      "mike": 97987
+      "mike": 101954
     },
     {
       "date": "2026-12-10",
       "luke": 147062,
-      "mike": 104987
+      "mike": 109236
     },
     {
       "date": "2026-12-11",
       "luke": 156866,
-      "mike": 111986
+      "mike": 116518
     },
     {
       "date": "2026-12-12",
       "luke": 166670,
-      "mike": 118985
+      "mike": 123801
     },
     {
       "date": "2026-12-13",
       "luke": 176474,
-      "mike": 125984
+      "mike": 131083
     },
     {
       "date": "2026-12-14",
       "luke": 186278,
-      "mike": 132983
+      "mike": 138366
     },
     {
       "date": "2026-12-15",
       "luke": 196082,
-      "mike": 139982
+      "mike": 145648
     },
     {
       "date": "2026-12-16",
       "luke": 205886,
-      "mike": 146981
+      "mike": 152930
     },
     {
       "date": "2026-12-17",
       "luke": 215690,
-      "mike": 153980
+      "mike": 160213
     },
     {
       "date": "2026-12-18",
       "luke": 225494,
-      "mike": 160979
+      "mike": 167495
     },
     {
       "date": "2026-12-19",
       "luke": 235298,
-      "mike": 167978
+      "mike": 174778
     },
     {
       "date": "2026-12-20",
       "luke": 245103,
-      "mike": 174978
+      "mike": 182060
     },
     {
       "date": "2026-12-21",
       "luke": 254907,
-      "mike": 181977
+      "mike": 189342
     },
     {
       "date": "2026-12-22",
       "luke": 264711,
-      "mike": 188976
+      "mike": 196625
     },
     {
       "date": "2026-12-23",
       "luke": 274515,
-      "mike": 195975
+      "mike": 203907
     },
     {
       "date": "2026-12-24",
       "luke": 284319,
-      "mike": 202974
+      "mike": 211190
     }
   ],
   "people": {
@@ -604,18 +604,18 @@
       "meters_to_overtake": 0,
       "required_to_win": {
         "opponent": "Mike",
-        "opponent_projected": 202974,
-        "meters_needed": 104934,
-        "per_day": 5247,
+        "opponent_projected": 211190,
+        "meters_needed": 113150,
+        "per_day": 5658,
         "already_on_track": false
       }
     },
     "mike": {
-      "score": 69991,
-      "total_work": 69991,
+      "score": 72824,
+      "total_work": 72824,
       "rest_meters": 0,
-      "avg_per_day": 6999.1,
-      "projected_finish": 202974,
+      "avg_per_day": 7282.4,
+      "projected_finish": 211190,
       "days_active": 8,
       "days_elapsed": 10,
       "days_left": 20,
@@ -632,25 +632,25 @@
         "duration": "47:11.1",
         "duration_seconds": 2831.1
       },
-      "workout_count": 10,
-      "avg_workout_meters": 6999,
-      "avg_workout_seconds": 2120.7,
-      "avg_workout_duration": "35:20.6",
+      "workout_count": 11,
+      "avg_workout_meters": 6620,
+      "avg_workout_seconds": 1997.9,
+      "avg_workout_duration": "33:17.9",
       "pace": {
         "rower": {
-          "seconds": 151.49447786143932,
-          "formatted": "2:31.5",
+          "seconds": 150.8939360650335,
+          "formatted": "2:30.9",
           "label": "RowErg"
         },
         "skierg": null
       },
-      "avg_stroke_rate": 18.8,
-      "total_work_seconds": 21206.5,
-      "total_work_duration": "5:53:26.5",
-      "total_with_rest_seconds": 21206.5,
-      "total_with_rest_duration": "5:53:26.5",
+      "avg_stroke_rate": 18.9,
+      "total_work_seconds": 21977.4,
+      "total_work_duration": "6:06:17.4",
+      "total_with_rest_seconds": 21977.4,
+      "total_with_rest_duration": "6:06:17.4",
       "split": {
-        "RowErg": 69991,
+        "RowErg": 72824,
         "SkiErg": 0
       },
       "by_weekday": {
@@ -659,7 +659,7 @@
         "Wed": 5248,
         "Thu": 10000,
         "Fri": 10000,
-        "Sat": 13364,
+        "Sat": 16197,
         "Sun": 9358
       },
       "by_hour": [
@@ -678,7 +678,7 @@
         2021,
         0,
         0,
-        3364,
+        6197,
         10000,
         10000,
         0,
@@ -835,7 +835,7 @@
           0,
           0,
           0,
-          3364,
+          6197,
           10000,
           0,
           0,
@@ -872,7 +872,7 @@
           0
         ]
       ],
-      "this_week": 40633,
+      "this_week": 43466,
       "last_week": 29358,
       "milestones": [
         {
@@ -904,28 +904,28 @@
           "label": "100,000 m",
           "holiday": true,
           "reached": false,
-          "progress": 0.6999,
-          "remaining": 30009
+          "progress": 0.7282,
+          "remaining": 27176
         },
         {
           "meters": 200000,
           "label": "200,000 m",
           "holiday": true,
           "reached": false,
-          "progress": 0.35,
-          "remaining": 130009
+          "progress": 0.3641,
+          "remaining": 127176
         }
       ],
       "has_workouts": true,
-      "calories_total": 4139,
-      "calories_today": 209,
+      "calories_total": 4310,
+      "calories_today": 380,
       "calories_complete": true,
-      "meters_to_overtake": 28051,
+      "meters_to_overtake": 25218,
       "required_to_win": {
         "opponent": "Luke",
         "opponent_projected": 284319,
-        "meters_needed": 214329,
-        "per_day": 10717,
+        "meters_needed": 211496,
+        "per_day": 10575,
         "already_on_track": false
       }
     }
@@ -950,7 +950,7 @@
     },
     "delta_vs_last_year": {
       "luke": 24717,
-      "mike": -30019
+      "mike": -27186
     },
     "ahead": {
       "luke": true,
@@ -974,9 +974,9 @@
       },
       "mike": {
         "target": 300037,
-        "remaining": 230046,
+        "remaining": 227213,
         "days_left": 20,
-        "per_day": 11503,
+        "per_day": 11361,
         "already_beaten": false
       }
     },
@@ -988,9 +988,9 @@
         "on_pace_to_beat": true
       },
       "mike": {
-        "projected": 202974,
+        "projected": 211190,
         "last_year_total": 300036,
-        "delta": -97062,
+        "delta": -88846,
         "on_pace_to_beat": false
       }
     },
@@ -1267,8 +1267,8 @@
       "complete": false
     },
     "mike": {
-      "total": 4139,
-      "today": 209,
+      "total": 4310,
+      "today": 380,
       "complete": true
     }
   },
