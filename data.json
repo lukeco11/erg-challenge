@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-14T23:18:53-08:00",
+  "updated_at": "2026-12-15T00:32:03-08:00",
   "update_cadence": "hourly",
   "timezone": "America/Los_Angeles",
   "challenge_start": "2026-11-26",
   "challenge_end": "2026-12-24",
-  "days_left": 11,
-  "days_elapsed": 19,
+  "days_left": 10,
+  "days_elapsed": 20,
   "days_total": 29,
   "leader": "Luke",
   "gap": 36352,
@@ -19,13 +19,13 @@
   },
   "score_includes_rest": true,
   "today": {
-    "date": "2026-12-14",
-    "luke": 11813,
-    "mike": 10019
+    "date": "2026-12-15",
+    "luke": 0,
+    "mike": 0
   },
   "yesterday": {
-    "date": "2026-12-13",
-    "luke": 0,
+    "date": "2026-12-14",
+    "luke": 11813,
     "mike": 10019
   },
   "last_workouts": {
@@ -51,25 +51,25 @@
     }
   },
   "projected": {
-    "luke": 253118,
-    "mike": 197633,
-    "luke_pace": 8728.2,
-    "mike_pace": 6814.9,
+    "luke": 240462,
+    "mike": 187752,
+    "luke_pace": 8291.8,
+    "mike_pace": 6474.2,
     "method": "elapsed_average",
-    "days_elapsed": 19,
+    "days_elapsed": 20,
     "days_total": 29
   },
   "projected_recent": {
-    "luke": 205216,
-    "mike": 229614,
+    "luke": 201278,
+    "mike": 189595,
     "luke_pace": 3938,
-    "mike_pace": 10013,
+    "mike_pace": 6679,
     "pace_window_days": [
-      "2026-12-12",
       "2026-12-13",
-      "2026-12-14"
+      "2026-12-14",
+      "2026-12-15"
     ],
-    "days_remaining": 10
+    "days_remaining": 9
   },
   "by_day": [
     {
@@ -299,58 +299,65 @@
       "luke_cum": 165836,
       "mike_cum": 129484,
       "gap": 36352
+    },
+    {
+      "date": "2026-12-15",
+      "luke": 0,
+      "mike": 0,
+      "luke_rest": 0,
+      "mike_rest": 0,
+      "luke_calories": 0,
+      "mike_calories": 0,
+      "luke_cum": 165836,
+      "mike_cum": 129484,
+      "gap": 36352
     }
   ],
   "projected_series": [
     {
-      "date": "2026-12-15",
-      "luke": 174564,
-      "mike": 136299
-    },
-    {
       "date": "2026-12-16",
-      "luke": 183292,
-      "mike": 143114
+      "luke": 174128,
+      "mike": 135958
     },
     {
       "date": "2026-12-17",
-      "luke": 192021,
-      "mike": 149929
+      "luke": 182420,
+      "mike": 142432
     },
     {
       "date": "2026-12-18",
-      "luke": 200749,
-      "mike": 156744
+      "luke": 190711,
+      "mike": 148907
     },
     {
       "date": "2026-12-19",
-      "luke": 209477,
-      "mike": 163558
+      "luke": 199003,
+      "mike": 155381
     },
     {
       "date": "2026-12-20",
-      "luke": 218205,
-      "mike": 170373
+      "luke": 207295,
+      "mike": 161855
     },
     {
       "date": "2026-12-21",
-      "luke": 226933,
-      "mike": 177188
+      "luke": 215587,
+      "mike": 168329
     },
     {
       "date": "2026-12-22",
-      "luke": 235662,
-      "mike": 184003
+      "luke": 223879,
+      "mike": 174803
     },
     {
       "date": "2026-12-23",
-      "luke": 244390,
-      "mike": 190818
+      "luke": 232170,
+      "mike": 181278
     },
     {
       "date": "2026-12-24",
-      "luke": 253118,
-      "mike": 197633
+      "luke": 240462,
+      "mike": 187752
     }
   ],
   "people": {
@@ -358,11 +365,11 @@
       "score": 165836,
       "total_work": 161430,
       "rest_meters": 4406,
-      "avg_per_day": 8728.2,
-      "projected_finish": 253118,
+      "avg_per_day": 8291.8,
+      "projected_finish": 240462,
       "days_active": 13,
-      "days_elapsed": 19,
-      "days_left": 11,
+      "days_elapsed": 20,
+      "days_left": 10,
       "current_streak": 1,
       "longest_streak": 4,
       "best_day": {
@@ -666,14 +673,14 @@
       ],
       "has_workouts": true,
       "calories_total": 9782,
-      "calories_today": 729,
+      "calories_today": 0,
       "calories_complete": false,
       "meters_to_overtake": 0,
       "required_to_win": {
         "opponent": "Mike",
-        "opponent_projected": 197633,
-        "meters_needed": 31798,
-        "per_day": 2891,
+        "opponent_projected": 187752,
+        "meters_needed": 21917,
+        "per_day": 2192,
         "already_on_track": false
       }
     },
@@ -681,11 +688,11 @@
       "score": 129484,
       "total_work": 129484,
       "rest_meters": 0,
-      "avg_per_day": 6814.9,
-      "projected_finish": 197633,
+      "avg_per_day": 6474.2,
+      "projected_finish": 187752,
       "days_active": 14,
-      "days_elapsed": 19,
-      "days_left": 11,
+      "days_elapsed": 20,
+      "days_left": 10,
       "current_streak": 3,
       "longest_streak": 7,
       "best_day": {
@@ -985,14 +992,14 @@
       ],
       "has_workouts": true,
       "calories_total": 7705,
-      "calories_today": 615,
+      "calories_today": 0,
       "calories_complete": true,
       "meters_to_overtake": 36353,
       "required_to_win": {
         "opponent": "Luke",
-        "opponent_projected": 253118,
-        "meters_needed": 123635,
-        "per_day": 11240,
+        "opponent_projected": 240462,
+        "meters_needed": 110979,
+        "per_day": 11098,
         "already_on_track": false
       }
     }
@@ -1009,15 +1016,15 @@
       "mike": 300036
     },
     "through_same_day": {
-      "day": 19,
-      "this_year_date": "2026-12-14",
-      "last_year_date": "2025-12-15",
+      "day": 20,
+      "this_year_date": "2026-12-15",
+      "last_year_date": "2025-12-16",
       "luke": 189676,
-      "mike": 212664
+      "mike": 232664
     },
     "delta_vs_last_year": {
       "luke": -23840,
-      "mike": -83180
+      "mike": -103180
     },
     "ahead": {
       "luke": false,
@@ -1035,29 +1042,29 @@
       "luke": {
         "target": 200677,
         "remaining": 34841,
-        "days_left": 11,
-        "per_day": 3168,
+        "days_left": 10,
+        "per_day": 3485,
         "already_beaten": false
       },
       "mike": {
         "target": 300037,
         "remaining": 170553,
-        "days_left": 11,
-        "per_day": 15505,
+        "days_left": 10,
+        "per_day": 17056,
         "already_beaten": false
       }
     },
     "projected_vs_last_year": {
       "luke": {
-        "projected": 253118,
+        "projected": 240462,
         "last_year_total": 200676,
-        "delta": 52442,
+        "delta": 39786,
         "on_pace_to_beat": true
       },
       "mike": {
-        "projected": 197633,
+        "projected": 187752,
         "last_year_total": 300036,
-        "delta": -102403,
+        "delta": -112284,
         "on_pace_to_beat": false
       }
     },
@@ -1330,12 +1337,12 @@
     "note": "Figures come from Concept2's calories_total field on each workout. The API has no separate rest_calories field, so these are the logged workout totals.",
     "luke": {
       "total": 9782,
-      "today": 729,
+      "today": 0,
       "complete": false
     },
     "mike": {
       "total": 7705,
-      "today": 615,
+      "today": 0,
       "complete": true
     }
   },
