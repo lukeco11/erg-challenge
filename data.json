@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-16T23:27:49-08:00",
+  "updated_at": "2026-12-17T00:31:30-08:00",
   "update_cadence": "hourly",
   "timezone": "America/Los_Angeles",
   "challenge_start": "2026-11-26",
   "challenge_end": "2026-12-24",
-  "days_left": 9,
-  "days_elapsed": 21,
+  "days_left": 8,
+  "days_elapsed": 22,
   "days_total": 29,
   "leader": "Luke",
   "gap": 23250,
@@ -19,14 +19,14 @@
   },
   "score_includes_rest": true,
   "today": {
+    "date": "2026-12-17",
+    "luke": 0,
+    "mike": 0
+  },
+  "yesterday": {
     "date": "2026-12-16",
     "luke": 0,
     "mike": 20257
-  },
-  "yesterday": {
-    "date": "2026-12-15",
-    "luke": 12309,
-    "mike": 5154
   },
   "last_workouts": {
     "luke": {
@@ -51,25 +51,25 @@
     }
   },
   "projected": {
-    "luke": 246010,
-    "mike": 213903,
-    "luke_pace": 8483.1,
-    "mike_pace": 7376.0,
+    "luke": 234828,
+    "mike": 204180,
+    "luke_pace": 8097.5,
+    "mike_pace": 7040.7,
     "method": "elapsed_average",
-    "days_elapsed": 21,
+    "days_elapsed": 22,
     "days_total": 29
   },
   "projected_recent": {
-    "luke": 242473,
-    "mike": 249375,
-    "luke_pace": 8041,
-    "mike_pace": 11810,
+    "luke": 206866,
+    "mike": 214185,
+    "luke_pace": 4103,
+    "mike_pace": 8470,
     "pace_window_days": [
-      "2026-12-14",
       "2026-12-15",
-      "2026-12-16"
+      "2026-12-16",
+      "2026-12-17"
     ],
-    "days_remaining": 8
+    "days_remaining": 7
   },
   "by_day": [
     {
@@ -323,48 +323,55 @@
       "luke_cum": 178145,
       "mike_cum": 154895,
       "gap": 23250
+    },
+    {
+      "date": "2026-12-17",
+      "luke": 0,
+      "mike": 0,
+      "luke_rest": 0,
+      "mike_rest": 0,
+      "luke_calories": 0,
+      "mike_calories": 0,
+      "luke_cum": 178145,
+      "mike_cum": 154895,
+      "gap": 23250
     }
   ],
   "projected_series": [
     {
-      "date": "2026-12-17",
-      "luke": 186628,
-      "mike": 162271
-    },
-    {
       "date": "2026-12-18",
-      "luke": 195111,
-      "mike": 169647
+      "luke": 186242,
+      "mike": 161936
     },
     {
       "date": "2026-12-19",
-      "luke": 203594,
-      "mike": 177023
+      "luke": 194340,
+      "mike": 168976
     },
     {
       "date": "2026-12-20",
-      "luke": 212077,
-      "mike": 184399
+      "luke": 202438,
+      "mike": 176017
     },
     {
       "date": "2026-12-21",
-      "luke": 220561,
-      "mike": 191775
+      "luke": 210535,
+      "mike": 183058
     },
     {
       "date": "2026-12-22",
-      "luke": 229044,
-      "mike": 199151
+      "luke": 218632,
+      "mike": 190099
     },
     {
       "date": "2026-12-23",
-      "luke": 237527,
-      "mike": 206527
+      "luke": 226730,
+      "mike": 197139
     },
     {
       "date": "2026-12-24",
-      "luke": 246010,
-      "mike": 213903
+      "luke": 234828,
+      "mike": 204180
     }
   ],
   "people": {
@@ -372,12 +379,12 @@
       "score": 178145,
       "total_work": 173739,
       "rest_meters": 4406,
-      "avg_per_day": 8483.1,
-      "projected_finish": 246010,
+      "avg_per_day": 8097.5,
+      "projected_finish": 234828,
       "days_active": 14,
-      "days_elapsed": 21,
-      "days_left": 9,
-      "current_streak": 2,
+      "days_elapsed": 22,
+      "days_left": 8,
+      "current_streak": 0,
       "longest_streak": 4,
       "best_day": {
         "date": "2026-12-10",
@@ -685,9 +692,9 @@
       "meters_to_overtake": 0,
       "required_to_win": {
         "opponent": "Mike",
-        "opponent_projected": 213903,
-        "meters_needed": 35759,
-        "per_day": 3974,
+        "opponent_projected": 204180,
+        "meters_needed": 26036,
+        "per_day": 3255,
         "already_on_track": false
       }
     },
@@ -695,11 +702,11 @@
       "score": 154895,
       "total_work": 154895,
       "rest_meters": 0,
-      "avg_per_day": 7376.0,
-      "projected_finish": 213903,
+      "avg_per_day": 7040.7,
+      "projected_finish": 204180,
       "days_active": 16,
-      "days_elapsed": 21,
-      "days_left": 9,
+      "days_elapsed": 22,
+      "days_left": 8,
       "current_streak": 5,
       "longest_streak": 7,
       "best_day": {
@@ -999,14 +1006,14 @@
       ],
       "has_workouts": true,
       "calories_total": 9170,
-      "calories_today": 1159,
+      "calories_today": 0,
       "calories_complete": true,
       "meters_to_overtake": 23251,
       "required_to_win": {
         "opponent": "Luke",
-        "opponent_projected": 246010,
-        "meters_needed": 91116,
-        "per_day": 10124,
+        "opponent_projected": 234828,
+        "meters_needed": 79934,
+        "per_day": 9992,
         "already_on_track": false
       }
     }
@@ -1023,9 +1030,9 @@
       "mike": 300036
     },
     "through_same_day": {
-      "day": 21,
-      "this_year_date": "2026-12-16",
-      "last_year_date": "2025-12-17",
+      "day": 22,
+      "this_year_date": "2026-12-17",
+      "last_year_date": "2025-12-18",
       "luke": 200676,
       "mike": 242664
     },
@@ -1049,29 +1056,29 @@
       "luke": {
         "target": 200677,
         "remaining": 22532,
-        "days_left": 9,
-        "per_day": 2504,
+        "days_left": 8,
+        "per_day": 2817,
         "already_beaten": false
       },
       "mike": {
         "target": 300037,
         "remaining": 145142,
-        "days_left": 9,
-        "per_day": 16127,
+        "days_left": 8,
+        "per_day": 18143,
         "already_beaten": false
       }
     },
     "projected_vs_last_year": {
       "luke": {
-        "projected": 246010,
+        "projected": 234828,
         "last_year_total": 200676,
-        "delta": 45334,
+        "delta": 34152,
         "on_pace_to_beat": true
       },
       "mike": {
-        "projected": 213903,
+        "projected": 204180,
         "last_year_total": 300036,
-        "delta": -86133,
+        "delta": -95856,
         "on_pace_to_beat": false
       }
     },
@@ -1349,7 +1356,7 @@
     },
     "mike": {
       "total": 9170,
-      "today": 1159,
+      "today": 0,
       "complete": true
     }
   },
